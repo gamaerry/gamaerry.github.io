@@ -41,6 +41,10 @@
     "porMedalla": "por medalla",
     "porArreglo": "por arreglo"
   },
+  "tapicesMesa": {
+    "2x2": "Juegos de mesa (Simón dice)", "3x3": "Juegos de mesa (Gato)",
+    "4x4": "Juegos de mesa (Parchís)", "5x5": "Juegos de mesa (Serpientes y escaleras)"
+  },
   "tapices": {
     "sol": "Sol", "luna": "Luna", "mandala": "Mandala", "trenzado": "Trenzado", "constelaciones_a": "Constelaciones A",
     "constelaciones_b": "Constelaciones B", "constelaciones_c": "Constelaciones C", "constelaciones_d": "Constelaciones D",

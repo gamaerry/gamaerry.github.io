@@ -107,8 +107,12 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
             frase = t["requisitoUna" if pide[1] == 1 else "requisito"].format(n=pide[1], tablero=nombre_tablero(pide[0]))
         else:
             frase = t["libre"]
-        tapices.append(f'<figure class="tapiz-wiki"><img src="{web}img/tapices/todos/{tapiz}.png" alt="" width="96" height="96" loading="lazy">'
-                       f'<figcaption><strong>{textos["tapices"][tapiz]}</strong>{frase}</figcaption></figure>')
+        # «mesa» es un solo tapiz en el juego, con una imagen por tamaño: en la wiki sale una entrada por tamaño
+        piezas = ([(f"mesa_{k}", etiqueta) for k, etiqueta in textos["tapicesMesa"].items()] if tapiz == "mesa"
+                  else [(tapiz, textos["tapices"][tapiz])])
+        for archivo, etiqueta in piezas:
+            tapices.append(f'<figure class="tapiz-wiki"><img src="{web}img/tapices/todos/{archivo}.png" alt="" width="96" height="96" loading="lazy">'
+                           f'<figcaption><strong>{etiqueta}</strong>{frase}</figcaption></figure>')
 
     def logros(multi):
         items = []

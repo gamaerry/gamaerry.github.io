@@ -57,7 +57,12 @@ copiar(IMG / "fondo_noche.png", "img/fondo_noche.png")
 
 # wiki: todos los tapices del 3x3 con sus tonos de siempre, iconos de logros y fichas de idioma
 for tapiz in datos["tapices"]:
-    copiar(IMG / f"personalizacion/tapices/3x3/{tapiz}.png", f"img/tapices/todos/{tapiz}.png")
+    # la wiki usa el dibujo de 3×3 salvo Snake de Nokia, que se muestra en su versión de 4×4
+    tamano = "4x4" if tapiz == "snake_nokia" else "3x3"
+    copiar(IMG / f"personalizacion/tapices/{tamano}/{tapiz}.png", f"img/tapices/todos/{tapiz}.png")
+# «mesa» cambia de dibujo según el tamaño del tablero: la wiki lo muestra en cada uno
+for n in (2, 3, 4, 5):
+    copiar(IMG / f"personalizacion/tapices/{n}x{n}/mesa.png", f"img/tapices/todos/mesa_{n}x{n}.png")
 for logro in datos["logros"]:
     copiar(ARTE / f"new-art/out/logros-v2/icono-{logro['id']}.png", f"img/logros/{logro['id']}.png")
 for idioma in ("es", "en"):

@@ -221,7 +221,7 @@ summary { cursor: pointer; font-family: "Pixelify Sans", system-ui, sans-serif; 
 .aviso { border-left: 6px solid #f6c040; padding: 4px 12px; background: rgb(246 192 64 / .14); }
 .rejilla-medallas { display: grid; gap: 20px 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 16px 0; }
 .rejilla-medallas.l5 { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
-.medalla-wiki { --k: 1.5px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.medalla-wiki { --k: 1.5px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0; }
 .medalla-wiki strong, .tapiz-wiki strong { display: block; color: var(--tinta); font-weight: 600; }
 .diagrama .ficha { transition: none; }
 .indice, .logros, .lista-color { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

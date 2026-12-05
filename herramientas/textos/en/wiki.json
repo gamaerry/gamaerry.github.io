@@ -89,6 +89,10 @@
     "porMedalla": "per medal",
     "porArreglo": "per pattern"
   },
+  "tapicesMesa": {
+    "2x2": "Board games (Simon says)", "3x3": "Board games (Tic tac toe)",
+    "4x4": "Board games (Parcheesi)", "5x5": "Board games (Snakes and ladders)"
+  },
   "tapices": {
     "sol": "Sun",
     "luna": "Moon",

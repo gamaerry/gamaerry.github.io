@@ -48,7 +48,7 @@ html.rompecocos[data-modo="noche"] {
 .rompecocos [hidden] { display: none !important; }
 html:not(.con-js) .solo-js { display: none !important; }
 
-/* sin ligaduras (la «fi» se lee como «A») y nunca en negrita (la «c» se cierra) */
+/* sin ligaduras (la "fi" se lee como "A") y nunca en negrita (la "c" se cierra) */
 html.rompecocos { font-variant-ligatures: none; }
 .pixel, .rompecocos h1, .rompecocos h2, .rompecocos h3 {
   font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; line-height: 1.2; letter-spacing: .01em;

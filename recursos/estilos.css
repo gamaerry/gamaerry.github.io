@@ -136,6 +136,7 @@ footer {
   color: var(--texto-suave);
   font-size: .85rem;
   margin-top: 56px;
+  text-align: center;
 }
 
 @media (max-width: 520px) {

@@ -243,7 +243,7 @@ summary { cursor: pointer; font-family: "Pixelify Sans", system-ui, sans-serif; 
 .politica { max-width: 820px; }
 .politica h2 { font-size: 1.35rem; }
 .politica .subtitulo { color: var(--tinta-suave); text-align: center; }
-.politica .idiomas { text-align: center; }
+.politica .idiomas, .politica footer { text-align: center; }
 .politica hr { border: 0; border-top: 3px solid rgb(143 86 59 / .6); margin: 40px 0; }
 .politica section { scroll-margin-top: 96px; }
 .politica code { overflow-wrap: anywhere; }

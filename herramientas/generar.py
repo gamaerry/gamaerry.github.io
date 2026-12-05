@@ -216,7 +216,9 @@ def main():
             enlaces = "".join(
                 f'<li><a href="{"./" if p == "index" else p + ".html"}"{" aria-current=\"page\"" if p == pagina else ""}>{wiki["paginas"][p][1]}</a></li>'
                 for p in PAGINAS_WIKI)
-            marco = {**valores, **wiki["t"], "secciones_wiki": enlaces, "titulo_pagina": titulo,
+            # en la portada el encabezado es solo «Wiki»; el <title> conserva el nombre completo
+            encabezado = "Wiki" if pagina == "index" else titulo
+            marco = {**valores, **wiki["t"], "secciones_wiki": enlaces, "titulo_pagina": encabezado,
                      "inicio_juego": "../", "ancla": "#en" if idioma == "en" else "",
                      "cuerpo_pagina": plantilla(f"textos/{idioma}/wiki/{pagina}.html").substitute(valores).rstrip()}
             escribir(relativa, idioma, titulo if pagina == "index" else wiki["t"]["titulo"].format(pagina=titulo), descripcion,

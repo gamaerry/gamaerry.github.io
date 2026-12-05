@@ -1,0 +1,269 @@
+/* Estilo de la web de Rompecocos: las piezas y colores del juego. El portafolio no carga este archivo.
+   El pixel art va a su tamaño nativo y se amplía con --k (un pixel del juego = --k pixeles CSS). */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../../recursos/PixelifySans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html.rompecocos {
+  --k: 3px;
+  --panel: #f9f1e7; --tinta: #2b1d16; --tinta-suave: #5f4b40; --enlace: #8a3f12;
+  --tablones: url("img/fondo_dia.png"); --fondo: #664944;
+  --ficha: #ffffff; --ficha-tinta: #000000;
+  --fondo-barra: #2b1d16;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+html.rompecocos[data-modo="noche"] {
+  --panel: #231613; --tinta: #f6eee7; --tinta-suave: #cdb9ad; --enlace: #f2a566;
+  --tablones: url("img/fondo_noche.png"); --fondo: #301611;
+  --ficha: #663931; --ficha-tinta: #f6eee7;
+  --fondo-barra: #1a0d0a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  html.rompecocos:not([data-modo]) {
+    --panel: #231613; --tinta: #f6eee7; --tinta-suave: #cdb9ad; --enlace: #f2a566;
+    --tablones: url("img/fondo_noche.png"); --fondo: #301611;
+    --ficha: #663931; --ficha-tinta: #f6eee7; --fondo-barra: #1a0d0a;
+    color-scheme: dark;
+  }
+}
+
+.rompecocos * { box-sizing: border-box; }
+.rompecocos body {
+  margin: 0;
+  background: var(--fondo) var(--tablones) repeat;
+  background-size: 1500px 903px;
+  image-rendering: pixelated;
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+.rompecocos img { max-width: 100%; height: auto; }
+.rompecocos a { color: var(--enlace); }
+.rompecocos :focus-visible { outline: 3px solid #f6c040; outline-offset: 3px; }
+.rompecocos [hidden] { display: none !important; }
+html:not(.con-js) .solo-js { display: none !important; }
+
+/* sin ligaduras (la «fi» se lee como «A») y nunca en negrita (la «c» se cierra) */
+html.rompecocos { font-variant-ligatures: none; }
+.pixel, .rompecocos h1, .rompecocos h2, .rompecocos h3 {
+  font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; line-height: 1.2; letter-spacing: .01em;
+}
+.rompecocos h2 { font-size: 1.9rem; margin: 0 0 12px; }
+.rompecocos h3 { font-size: 1.3rem; margin: 20px 0 4px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salto { position: absolute; left: -999px; }
+.salto:focus { left: 8px; top: 8px; z-index: 30; background: #fff; color: #000; padding: 8px; }
+
+/* barra superior */
+.barra { position: sticky; top: 0; z-index: 20; background: var(--fondo-barra); border-bottom: 4px solid #8f563b; }
+.barra-dentro { max-width: 1100px; margin: 0 auto; padding: 8px 12px; display: flex; align-items: center; gap: 12px; }
+.marca { flex: none; font-family: "Pixelify Sans", system-ui, sans-serif; font-size: 1.35rem; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.rompecocos .marca { color: #fff; }
+.marca img.icono { width: 39px; height: 48px; image-rendering: auto; }
+.marca img.letras { width: 129px; height: 30px; image-rendering: pixelated; }
+.barra nav { flex: 1; min-width: 0; }
+.secciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; margin: 0; padding: 4px; list-style: none; }
+.secciones a, .pieza {
+  font-size: .95rem; display: block; white-space: nowrap; text-decoration: none; font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-weight: 500; padding: 3px 7px; border-radius: 8px; border: 3px solid #df7126; border-right-color: #b35b20;
+  border-bottom-color: #b35b20; background: var(--ficha); transition: transform 45ms cubic-bezier(.33, 1, .68, 1);
+}
+.rompecocos .secciones a, .rompecocos a.pieza { color: var(--ficha-tinta); }
+.secciones a:hover, .pieza:hover { transform: translateY(-3px); }
+.secciones a:active, .pieza:active { transform: translateY(1px); }
+/* al levantarse, el boton conserva bajo el cursor el sitio que deja: sin esto vibra en el borde.
+   Solo existe con el cursor encima, para no agrandar el boton quieto */
+.secciones a, .pieza, .indice-wiki a, .idioma { position: relative; }
+.secciones a:hover::after, .pieza:hover::after, .indice-wiki a:hover::after, .idioma:hover::after {
+  content: ""; position: absolute; left: -3px; right: -3px; top: -7px; bottom: -8px;
+}
+
+/* cambio de idioma: las fichas de idiomas del juego */
+.idioma { flex: none; width: 48px; height: 48px; background: center / 48px 48px no-repeat; image-rendering: pixelated; transition: transform 45ms cubic-bezier(.33, 1, .68, 1); }
+.idioma:hover { transform: translateY(-3px); }
+.idioma.a-en { background-image: url("img/idioma_en.png"); }
+.idioma.a-es { background-image: url("img/idioma_es.png"); }
+html[data-modo="noche"] .idioma.a-en { background-image: url("img/idioma_en_noche.png"); }
+html[data-modo="noche"] .idioma.a-es { background-image: url("img/idioma_es_noche.png"); }
+.barra .marca + .idioma { margin-left: auto; }
+
+/* boton dia/noche del juego */
+.boton-dia {
+  flex: none; width: 48px; height: 48px; padding: 0; border: 0; cursor: pointer;
+  background: url("img/dianoche_normal.png") center / 48px 48px no-repeat; image-rendering: pixelated;
+}
+.boton-dia:hover { background-image: url("img/dianoche_hover.png"); }
+.boton-dia:active { background-image: url("img/dianoche_pressed.png"); }
+.boton-dia:focus-visible { filter: brightness(1.2); }
+.boton-dia.grande { width: 96px; height: 96px; background-size: 96px 96px; }
+
+/* interruptor de ficha: el marco de 50x28 y la ficha de 22x22, que salta de x=3 a x=25 */
+.interruptor { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+.interruptor .riel { position: relative; width: 100px; height: 56px; flex: none; background: url("img/interruptor.png") 0 0 / 100px 56px; image-rendering: pixelated; }
+.interruptor .riel::after {
+  content: ""; position: absolute; left: 6px; top: 6px; width: 44px; height: 44px;
+  background: url("img/interruptor_ficha.png") 0 0 / 44px 44px; filter: grayscale(1) brightness(.65);
+}
+.interruptor[aria-checked="true"] .riel::after { left: 50px; filter: none; }
+html[data-modo="noche"] .interruptor .riel::after { background-image: url("img/interruptor_ficha_noche.png"); }
+
+/* paneles de texto y franjas */
+.contenido { max-width: 1000px; margin: 0 auto; padding: 24px 12px 48px; }
+.panel {
+  background: var(--panel); border: 4px solid #8f563b; border-radius: 12px; padding: 24px;
+  box-shadow: 0 0 0 3px #2b1d16, 0 8px 0 3px rgb(0 0 0 / .35); margin: 0 0 32px; scroll-margin-top: 96px;
+}
+.franja {
+  display: block; width: fit-content; max-width: 100%; margin: 0 auto 12px; color: #fff; text-align: center;
+  border: 12px solid transparent; border-image: url("img/franja_pizarra.png") 4 fill / 12px; padding: 0 10px;
+  font-family: "Pixelify Sans", system-ui, sans-serif; image-rendering: pixelated;
+}
+.franja.verde { border-image-source: url("img/franja_verde.png"); }
+
+/* botones de madera y de accion */
+.boton {
+  display: inline-block; font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; font-size: 1.1rem;
+  text-decoration: none; cursor: pointer; padding: 8px 18px; border-radius: 8px; border: 3px solid #000;
+  background: #8f563b; box-shadow: inset 0 3px 0 #a36345, inset 0 -5px 0 #663e2b; text-shadow: 0 2px 0 #3d2418;
+}
+.rompecocos .boton { color: #fff4ec; }
+.boton:hover { filter: brightness(1.1); }
+.boton:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #663e2b; }
+.boton.oro { background: #6abe30; box-shadow: inset 0 3px 0 #86d44e, inset 0 -5px 0 #457a1f; text-shadow: 0 2px 0 #274a10; font-size: 1.35rem; }
+.fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+
+/* tablero */
+.tablero {
+  position: relative; width: calc(var(--k) * var(--marco)); height: calc(var(--k) * var(--marco)); margin: 0 auto;
+  background-size: 100% 100%; image-rendering: pixelated; touch-action: none; user-select: none; flex: none;
+  transition: rotate 90ms cubic-bezier(.33, 1, .68, 1);
+}
+.tablero > .tapiz { position: absolute; inset: calc(var(--k) * 3); background-size: 100% 100%; }
+.tablero .ficha {
+  position: absolute; left: calc(var(--k) * 3); top: calc(var(--k) * 3); width: calc(var(--k) * 32); height: calc(var(--k) * 32);
+  padding: 0; border: 0; background: transparent 0 0 / 100% 100% no-repeat; image-rendering: pixelated; cursor: pointer;
+  /* con la propiedad translate y no con transform: así el latido (scale) crece desde el centro de la ficha;
+     con transform multiplicaba también el desplazamiento y las fichas salían volando del tablero */
+  translate: calc(var(--k) * 32 * var(--c)) calc(var(--k) * 32 * var(--f));
+  transition: translate 45ms cubic-bezier(.33, 1, .68, 1); touch-action: none;
+}
+.tablero.fijo .ficha { cursor: default; pointer-events: none; }
+.tablero.fijo { touch-action: auto; }
+
+/* portada */
+.portada { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+.portada-texto { text-align: center; }
+.logo { width: 300px; image-rendering: pixelated; }
+.rompecocos .logo { height: auto; }
+.lema { font-size: 1.15rem; margin: 8px 0 16px; }
+.juego { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.juego .franja { max-width: 100%; }
+.juego .franja { min-height: 52px; font-size: .95rem; width: calc(var(--k) * 102 + 24px); display: flex; align-items: center; justify-content: center; }
+.mandos { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.boton-girar { width: 30px; height: 54px; border: 0; padding: 0; cursor: pointer; background: url("img/girar_normal.png") 0 0 / 30px 54px; image-rendering: pixelated; }
+.boton-girar:active { background-image: url("img/girar_pressed.png"); }
+html[data-modo="noche"] .boton-girar { background-image: url("img/girar_noche_normal.png"); }
+html[data-modo="noche"] .boton-girar:active { background-image: url("img/girar_noche_pressed.png"); }
+.mandos .boton { font-size: .95rem; padding: 5px 12px; }
+.medallero { --m: 52px; display: grid; grid-template-columns: repeat(6, var(--m)); gap: 4px; justify-content: center; }
+.medalla {
+  width: var(--m); height: var(--m); padding: 0; border: 0; cursor: pointer; image-rendering: pixelated;
+  background-image: url("img/medallas_3.png"); background-size: calc(var(--m) * 12) calc(var(--m) * 3); background-position: calc(var(--i) * var(--m) * -1) 0;
+}
+.medalla:not(.ganada) { filter: grayscale(1) brightness(.8); }
+.medalla.imposible { opacity: .4; }
+.medalla:hover { background-position-y: calc(var(--m) * -1); }
+.medalla[aria-pressed="true"] { outline: 3px solid #f6c040; outline-offset: 0; border-radius: 8px; }
+
+/* rejillas */
+.rejilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.dos { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.solucion { text-align: center; --k: 1.5px; }
+.solucion h3 { font-size: 1.05rem; }
+.solucion p { margin: 0; color: var(--tinta-suave); font-size: .9rem; }
+.rompecocos figure { margin: 0; }
+figure img { display: block; width: 100%; border: 3px solid #2b1d16; border-radius: 8px; }
+figcaption { color: var(--tinta-suave); font-size: .9rem; margin-top: 4px; text-align: center; }
+.modo { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: center; margin-top: 24px; }
+.modo h3 { margin-top: 0; }
+.vestidor { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+.muestras { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.muestra { width: 52px; height: 52px; padding: 0; border: 3px solid transparent; border-radius: 8px; background: #2b1d16 center / 100% 100% no-repeat; image-rendering: pixelated; cursor: pointer; }
+.muestra[aria-pressed="true"] { border-color: #f6c040; }
+.muestra[data-tapiz]:not(.ninguno) { filter: brightness(2.1); }
+.muestra.ninguno { color: #fff; font-size: 1.2rem; }
+.sin-fichas .ficha { visibility: hidden; }
+details { border-bottom: 3px solid rgb(143 86 59 / .5); padding: 10px 0; }
+summary { cursor: pointer; font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; font-size: 1.1rem; }
+.pie { text-align: center; font-size: .95rem; }
+
+/* wiki */
+.indice-wiki ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; }
+.indice-wiki a {
+  display: block; text-decoration: none; font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; padding: 3px 9px;
+  border-radius: 8px; border: 3px solid #df7126; border-right-color: #b35b20; border-bottom-color: #b35b20; background: var(--ficha);
+  transition: transform 45ms cubic-bezier(.33, 1, .68, 1);
+}
+.rompecocos .indice-wiki a { color: var(--ficha-tinta); }
+.indice-wiki a:hover { transform: translateY(-3px); }
+.indice-wiki a[aria-current="page"] { border-color: #f6c040; background: #8f563b; color: #fff; }
+.wiki h1 { margin: 0 0 16px; font-size: 2.2rem; text-align: center; overflow-wrap: break-word; }
+.wiki h2 { margin-top: 32px; scroll-margin-top: 96px; }
+.wiki table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.wiki th, .wiki td { border: 2px solid rgb(143 86 59 / .6); padding: 6px 8px; text-align: left; vertical-align: top; }
+.wiki code { white-space: nowrap; }
+.wiki > figure { max-width: 640px; margin: 16px auto; }
+.aviso { border-left: 6px solid #f6c040; padding: 4px 12px; background: rgb(246 192 64 / .14); }
+.rejilla-medallas { display: grid; gap: 20px 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 16px 0; }
+.rejilla-medallas.l5 { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.medalla-wiki { --k: 1.5px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.medalla-wiki strong, .tapiz-wiki strong { display: block; color: var(--tinta); font-weight: 600; }
+.diagrama .ficha { transition: none; }
+.indice, .logros, .lista-color { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tarjeta { display: block; height: 100%; text-decoration: none; padding: 10px 14px; border: 3px solid #8f563b; border-radius: 8px; }
+.rompecocos a.tarjeta { color: var(--tinta); }
+.tarjeta:hover { border-color: #f6c040; }
+.tarjeta strong { display: block; font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; font-size: 1.15rem; color: var(--enlace); }
+.logro { display: flex; gap: 12px; align-items: flex-start; scroll-margin-top: 96px; }
+.logro img { width: 64px; height: 64px; flex: none; image-rendering: pixelated; border-radius: 8px; }
+.logro p { margin: 0; }
+.logro small { color: var(--tinta-suave); }
+.lista-color li { display: flex; align-items: center; gap: 10px; }
+.icono-medalla { width: 52px; height: 52px; flex: none; image-rendering: pixelated; background: url("img/medallas_color.png") calc(var(--i) * -52px) 0 / 624px 156px; }
+.rejilla-tapices { display: grid; gap: 16px 12px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.tapiz-wiki { text-align: center; }
+.rompecocos .tapiz-wiki img { width: 96px; height: 96px; margin: 0 auto; border: 0; border-radius: 0; background: #2b1d16; filter: brightness(1.8); image-rendering: pixelated; }
+
+/* privacidad y términos */
+.politica { max-width: 820px; }
+.politica h2 { font-size: 1.35rem; }
+.politica .subtitulo { color: var(--tinta-suave); text-align: center; }
+.politica .idiomas { text-align: center; }
+.politica hr { border: 0; border-top: 3px solid rgb(143 86 59 / .6); margin: 40px 0; }
+.politica section { scroll-margin-top: 96px; }
+.politica code { overflow-wrap: anywhere; }
+.barra .marca + .boton-dia { margin-left: auto; }
+
+@media (max-width: 1100px) {
+  .barra-dentro { flex-wrap: wrap; gap: 6px 10px; }
+  .barra nav { order: 5; flex: none; width: 100%; }
+  .barra nav ~ .idioma, .barra nav ~ .boton-dia { margin-left: auto; }
+  .barra nav ~ .idioma + .boton-dia { margin-left: 0; }
+  .panel { scroll-margin-top: 170px; }
+}
+
+@media (max-width: 760px) {
+  .portada, .modo, .vestidor, .dos { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 18px 12px; }
+  .barra { position: static; }
+}
+@media (max-width: 420px) {
+  html.rompecocos { --k: 2.5px; }
+  .medallero { --m: 40px; }
+  .boton.oro { font-size: 1.1rem; }
+}

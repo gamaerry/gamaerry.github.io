@@ -1,47 +1,189 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- Generado por herramientas/generar.py: no editar a mano. -->
+<html lang="es" class="rompecocos">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rompecocos</title>
-<meta name="description" content="Rompecocos: puzzle deslizante para Android con 36 medallas, modo día y noche y logros de Google Play Juegos.">
-<link rel="icon" href="icono.png">
-<link rel="stylesheet" href="../recursos/estilos.css">
+<title>Rompecocos · rompecabezas deslizante con muchas soluciones</title>
+<meta name="description" content="Rompecabezas deslizante para Android: 74 medallas, modo día y noche, contrarreloj y multijugador. Sin anuncios.">
+<link rel="canonical" href="https://gamaerry.dev/rompecocos/">
+<link rel="alternate" hreflang="es" href="https://gamaerry.dev/rompecocos/">
+<link rel="alternate" hreflang="en" href="https://gamaerry.dev/rompecocos/en/">
+<link rel="alternate" hreflang="x-default" href="https://gamaerry.dev/rompecocos/">
+<meta property="og:title" content="Rompecocos · rompecabezas deslizante con muchas soluciones">
+<meta property="og:description" content="Rompecabezas deslizante para Android: 74 medallas, modo día y noche, contrarreloj y multijugador. Sin anuncios.">
+<meta property="og:image" content="https://gamaerry.dev/rompecocos/web/img/tarjeta.png">
+<meta property="og:url" content="https://gamaerry.dev/rompecocos/">
+<link rel="icon" href="web/../icono.png">
+<link rel="stylesheet" href="web/juego.css">
+<script src="web/tema.js"></script>
 </head>
 <body>
-<main>
-
-<nav class="migas"><a href="../">← gamaerry</a></nav>
-
-<div class="destacado">
-  <img src="icono.png" alt="Icono de Rompecocos">
-  <div>
-    <h1 class="pixel">Rompecocos</h1>
-    <p class="subtitulo">Puzzle deslizante para Android, Linux y Windows.</p>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-dentro">
+    <a class="marca" href="#inicio"><img class="icono" src="web/img/trofeo.png" alt="" width="39" height="48"><img class="letras" src="web/img/letras.png" alt="Rompecocos" width="129" height="30"></a>
+    <nav aria-label="Secciones">
+      <ul class="secciones">
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#dia-y-noche">Día y noche</a></li>
+        <li><a href="#modos">Modos</a></li>
+        <li><a href="#multijugador">Multijugador</a></li>
+        <li><a href="#personalizacion">Tableros</a></li>
+        <li><a href="#competir">Competir</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="wiki/">Wiki</a></li>
+      </ul>
+    </nav>
+    <a class="idioma a-en" href="en/" hreflang="en" lang="en" aria-label="English version" title="English version"></a>
+    <button type="button" class="boton-dia solo-js" aria-label="Modo noche" aria-pressed="false"></button>
   </div>
-</div>
+</header>
 
-<p>Ordena las fichas deslizándolas por el hueco. Cada tamaño de tablero (3×3, 4×4 y 5×5) tiene 12 patrones distintos, y cada patrón que completes te da una medalla. El modo día y el modo noche cambian qué medallas se pueden conseguir.</p>
-<ul>
-  <li>36 medallas y un cronómetro con tus mejores tiempos.</li>
-  <li>Semillas para repetir el mismo tablero o compartirlo.</li>
-  <li>Logros y clasificaciones de Google Play Juegos (opcional).</li>
-  <li>En español y en inglés. Sin anuncios.</li>
-</ul>
+<main class="contenido" id="contenido">
 
-<p class="enlaces">
-  <a class="boton" href="https://play.google.com/store/apps/details?id=gamaerry.ochofichas">Descargar en Google Play</a>
-</p>
+<section class="panel portada" id="inicio">
+  <div class="portada-texto">
+    <h1><img class="logo" src="web/img/logo.png" alt="Rompecocos" width="430" height="391"></h1>
+    <p class="lema">El rompecabezas de deslizar fichas con <strong>muchas soluciones</strong>: cada una es una medalla.</p>
+    <p class="fila"><a class="boton oro" href="https://play.google.com/store/apps/details?id=gamaerry.ochofichas">Descargar en Google Play</a></p>
+    <p>Gratis, sin anuncios ni compras. Para Android.</p>
+  </div>
+  <div class="juego">
+    <p class="franja" id="franja" aria-live="polite">Ordena las fichas deslizándolas por el hueco.</p>
+    <div id="tablero" tabindex="0" role="application" aria-label="Tablero de 3 por 3. Mueve con las flechas o WASD; con Mayúsculas mueves toda la línea.">
+      <noscript><img src="web/img/capturas/es/espiral3-640.webp" alt="Tablero de 3×3 armado en espiral"></noscript>
+    </div>
+    <div class="mandos solo-js">
+      <button type="button" class="boton-dia" aria-label="Modo noche" aria-pressed="false"></button>
+      <button type="button" class="boton" id="pista">Pista</button>
+      <button type="button" class="boton" id="revolver">Revolver</button>
+      <button type="button" class="boton-girar" id="girar" aria-label="Girar la vista del tablero"></button>
+    </div>
+    <div class="medallero solo-js" id="medallero" role="group" aria-label="Medallas del 3 por 3: elige una como meta"></div>
+  </div>
+</section>
 
-<h2>Privacidad y soporte</h2>
-<p class="enlaces">
-  <a href="privacidad.html">Política de privacidad</a>
-  <a href="terminos.html">Términos de servicio</a>
-  <a href="mailto:gamaerry@gmail.com?subject=Rompecocos">Contacto: gamaerry@gmail.com</a>
-</p>
+<section class="panel" id="soluciones">
+  <h2>Muchas soluciones</h2>
+  <p>¿Crees que el rompecabezas de deslizar fichas solo tiene una solución? Aquí cada tablero se puede ordenar de muchas maneras distintas, hasta 24, y cada una es una medalla. En total hay <strong>74 medallas</strong>. <a href="wiki/medallas.html">Verlas todas</a>.</p>
+  <div class="rejilla">
+    <article class="solucion"><div data-demo="0"></div><h3>Ordenado por filas creciente</h3></article>
+    <article class="solucion"><div data-demo="1"></div><h3>Serpenteado por filas creciente</h3></article>
+    <article class="solucion"><div data-demo="2"></div><h3>Espiral horaria creciente</h3></article>
+    <article class="solucion"><div data-demo="12"></div><h3>Ordenado por diagonal izquierda creciente</h3></article>
+    <article class="solucion"><div data-demo="14"></div><h3>Ordenado Impares-Pares por filas</h3></article>
+  </div>
+</section>
 
-<footer>© 2026 gamaerry</footer>
+<section class="panel" id="dia-y-noche">
+  <h2>Día y noche</h2>
+  <p>No es solo un tema oscuro. <strong>Cada modo tiene sus propias medallas</strong>, y las del otro se vuelven imposibles… o eso dicen.</p>
+  <div class="dos">
+    <figure><img src="web/img/capturas/es/dia4-640.webp" srcset="web/img/capturas/es/dia4-640.webp 640w, web/img/capturas/es/dia4-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Tablero de 4×4 en modo día"><figcaption>De día</figcaption></figure>
+    <figure><img src="web/img/capturas/es/noche4-640.webp" srcset="web/img/capturas/es/noche4-640.webp 640w, web/img/capturas/es/noche4-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Tablero de 4×4 en modo noche"><figcaption>De noche</figcaption></figure>
+  </div>
+  <p class="fila solo-js"><button type="button" class="boton-dia grande" aria-label="Modo noche" aria-pressed="false"></button> Pruébalo: toda la página cambia.</p>
+</section>
+
+<section class="panel" id="modos">
+  <h2>Modos de juego</h2>
+  <div class="modo">
+    <div>
+      <h3>Cuatro tableros</h3>
+      <p>Empieza con un 2×2 que se aprende en cuatro movimientos y sube hasta el 5×5. Una medalla abre el siguiente tamaño.</p>
+    </div>
+    <figure><img src="web/img/capturas/es/panel4-640.webp" srcset="web/img/capturas/es/panel4-640.webp 640w, web/img/capturas/es/panel4-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Tablero de 4×4 junto a su panel de medallas"></figure>
+  </div>
+  <div class="modo">
+    <div>
+      <h3>Color sprint</h3>
+      <p>Arma en el centro el arreglo de colores objetivo; en cuanto lo logras, sale otro. Las medallas premian rachas de 2 a 4096. Se abre con una medalla del 5×5.</p>
+    </div>
+    <figure><img src="web/img/capturas/es/color-640.webp" srcset="web/img/capturas/es/color-640.webp 640w, web/img/capturas/es/color-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Partida de Color sprint"></figure>
+  </div>
+  <div class="modo">
+    <div>
+      <h3>Contrarreloj</h3>
+      <p>Gana las medallas de un tablero antes de que se acabe el tiempo. Cada medalla te da segundos y tienes <strong>tres corazones</strong>. Se abre al completar las medallas de ese tablero (en Color sprint, las seis primeras).</p>
+    </div>
+    <figure><img src="web/img/capturas/es/contrarreloj-640.webp" srcset="web/img/capturas/es/contrarreloj-640.webp 640w, web/img/capturas/es/contrarreloj-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Contrarreloj con tres corazones y el tiempo restante"></figure>
+  </div>
+</section>
+
+<section class="panel" id="multijugador">
+  <h2>Multijugador: hasta 6</h2>
+  <div class="modo">
+    <div>
+      <ul>
+        <li><strong>En la misma red</strong>, sin Internet: salas cercanas o con código.</li>
+        <li><strong>Por Internet</strong>, con un código.</li>
+        <li><strong>Blitz:</strong> juega contra el reloj.</li>
+        <li><strong>Botín:</strong> roba medallas. Puedes combinar los dos.</li>
+        <li>Panel de rivales, podio y revancha. Si se te cae la conexión, puedes volver.</li>
+      </ul>
+      <p>Se abre con tu primera medalla de Color sprint. No pide nombre ni cuenta.</p>
+    </div>
+    <figure><img src="web/img/capturas/es/multijugador-640.webp" srcset="web/img/capturas/es/multijugador-640.webp 640w, web/img/capturas/es/multijugador-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Partida multijugador con los tableros de los rivales"></figure>
+  </div>
+</section>
+
+<section class="panel" id="personalizacion">
+  <h2>Personaliza tus tableros</h2>
+  <p>Material, marco y tapiz para cada tablero: ocho materiales y 33 tapices. Todo se gana jugando.</p>
+  <div class="vestidor solo-js">
+    <div id="vestido" tabindex="0" role="application" aria-label="Muestra de tablero; muévela con las flechas"></div>
+    <div>
+      <h3>Material</h3>
+      <div class="muestras" id="materiales"></div>
+      <p id="requisito" aria-live="polite"></p>
+      <h3>Algunos tapices</h3>
+      <div class="muestras" id="tapices"></div>
+      <button type="button" class="interruptor" role="switch" id="ver-fichas" aria-checked="true"><span class="riel"></span>Fichas puestas</button>
+    </div>
+  </div>
+  <div class="dos">
+    <figure><img src="web/img/capturas/es/obsidiana-640.webp" srcset="web/img/capturas/es/obsidiana-640.webp 640w, web/img/capturas/es/obsidiana-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Tablero de obsidiana"><figcaption>Obsidiana</figcaption></figure>
+    <figure><img src="web/img/capturas/es/personalizacion-640.webp" srcset="web/img/capturas/es/personalizacion-640.webp 640w, web/img/capturas/es/personalizacion-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Selección de materiales y tapices"><figcaption>La pantalla de personalización</figcaption></figure>
+  </div>
+</section>
+
+<section class="panel" id="competir">
+  <h2>Rompe tu récord</h2>
+  <ul>
+    <li><strong>Cronómetro</strong> opcional y tu mejor tiempo por medalla.</li>
+    <li><strong>Semillas:</strong> partidas deterministas para practicar un mismo tablero o compartirlo (del 3×3 en adelante).</li>
+    <li><strong>Google Play Juegos</strong> (opcional): 21 logros y clasificaciones. Las partidas con semilla no puntúan.</li>
+    <li>En <strong>15 idiomas</strong>, con símbolos para daltonismo y vibración que puedes apagar.</li>
+  </ul>
+</section>
+
+<section class="panel" id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Necesito Internet?</summary><p>No para jugar. El multijugador funciona en la misma red sin Internet; Internet solo hace falta para jugar a distancia y para Google Play Juegos.</p></details>
+  <details><summary>¿Tiene anuncios o compras?</summary><p>No. Ni anuncios ni compras.</p></details>
+  <details><summary>¿Dónde se guarda mi partida?</summary><p>En tu dispositivo, y se guarda sola. Se borra si desinstalas el juego o borras sus datos.</p></details>
+  <details><summary>¿Cómo abro los demás tableros y modos?</summary><p>Una medalla abre el siguiente tamaño de tablero y una del 5×5 abre Color sprint. El contrarreloj se abre al completar las medallas de un tablero, y el multijugador con la primera medalla de Color sprint.</p></details>
+  <details><summary>¿Tengo que iniciar sesión?</summary><p>No. Sin sesión de Play Juegos el juego funciona igual, solo que sin sus logros ni clasificaciones.</p></details>
+  <details><summary>¿Por qué una medalla sale apagada?</summary><p>Es del otro modo. Cambia entre día y noche con el botón del sol y la luna.</p></details>
+</section>
+
+<footer class="panel pie">
+  <h2>¿Listo?</h2>
+  <p class="fila"><a class="boton oro" href="https://play.google.com/store/apps/details?id=gamaerry.ochofichas">Descargar en Google Play</a></p>
+  <details><summary>Novedades de la 1.3.0</summary><p>Multijugador de hasta 6, contrarreloj, personalización de tableros, 15 idiomas y 11 logros nuevos de Play Juegos.</p></details>
+  <p class="fila">
+    <a href="wiki/">Wiki</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <a href="terminos.html">Términos de servicio</a>
+    <a href="../">gamaerry</a>
+  </p>
+  <p>© 2026 gamaerry</p>
+</footer>
 
 </main>
+<script src="web/datos-tablero.es.js"></script>
+<script src="web/tablero.js"></script>
+<script src="web/portada.js"></script>
 </body>
 </html>

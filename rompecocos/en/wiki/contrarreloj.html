@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generado por herramientas/generar.py: no editar a mano. -->
+<html lang="en" class="rompecocos">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time attack · Rompecocos Wiki</title>
+<meta name="description" content="Clock, hearts and base times for each board.">
+<link rel="canonical" href="https://gamaerry.dev/rompecocos/en/wiki/contrarreloj.html">
+<link rel="alternate" hreflang="es" href="https://gamaerry.dev/rompecocos/wiki/contrarreloj.html">
+<link rel="alternate" hreflang="en" href="https://gamaerry.dev/rompecocos/en/wiki/contrarreloj.html">
+<link rel="alternate" hreflang="x-default" href="https://gamaerry.dev/rompecocos/wiki/contrarreloj.html">
+<meta property="og:title" content="Time attack · Rompecocos Wiki">
+<meta property="og:description" content="Clock, hearts and base times for each board.">
+<meta property="og:image" content="https://gamaerry.dev/rompecocos/web/img/tarjeta.png">
+<meta property="og:url" content="https://gamaerry.dev/rompecocos/en/wiki/contrarreloj.html">
+<link rel="icon" href="../../web/../icono.png">
+<link rel="stylesheet" href="../../web/juego.css">
+<link rel="stylesheet" href="../../web/diagramas.css">
+<script src="../../web/tema.js"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<header class="barra">
+  <div class="barra-dentro">
+    <a class="marca" href="../" title="Game page"><img class="icono" src="../../web/img/trofeo.png" alt="" width="39" height="48"><img class="letras" src="../../web/img/letras.png" alt="Rompecocos" width="129" height="30"></a>
+    <a class="idioma a-es" href="../../wiki/contrarreloj.html" hreflang="es" lang="es" aria-label="Versión en español" title="Versión en español"></a>
+    <button type="button" class="boton-dia solo-js" aria-label="Night mode" aria-pressed="false"></button>
+  </div>
+</header>
+
+<main class="contenido" id="contenido">
+<nav class="indice-wiki" aria-label="Wiki pages">
+  <ul><li><a href="./">Home</a></li><li><a href="basicos.html">Basics</a></li><li><a href="medallas.html">Medals</a></li><li><a href="trucos.html">Tricks</a></li><li><a href="color-sprint.html">Color sprint</a></li><li><a href="contrarreloj.html" aria-current="page">Time attack</a></li><li><a href="multijugador.html">Multiplayer</a></li><li><a href="personalizacion.html">Customization</a></li><li><a href="logros.html">Achievements</a></li><li><a href="semillas-y-ajustes.html">Settings</a></li><li><a href="consejos.html">Tips</a></li><li><a href="novedades.html">What's new</a></li></ul>
+</nav>
+
+<article class="panel wiki">
+<h1>Time attack</h1>
+<p>Win <strong>a board's medals in a single game</strong> against a clock that refills. Turn it on with the hourglass switch.</p>
+<figure><img src="../../web/img/capturas/en/contrarreloj-640.webp" srcset="../../web/img/capturas/en/contrarreloj-640.webp 640w, ../../web/img/capturas/en/contrarreloj-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Time attack with three hearts and the time left"></figure>
+
+<h2>Requirement and goal</h2>
+<p>To unlock it you must already have the medals it asks for: both on 2×2, all 12 on 3×3, all 24 on 4×4 or 5×5, and the <strong>first 6</strong> in Color sprint (up to 64 patterns in a row).</p>
+
+<h2>Time</h2>
+<table><tbody><tr><th>2×2</th><td>2 s per medal</td></tr><tr><th>3×3</th><td>12 s per medal</td></tr><tr><th>4×4</th><td>36 s per medal</td></tr><tr><th>5×5</th><td>110 s per medal</td></tr><tr><th>Color sprint</th><td>29 s per pattern</td></tr></tbody></table>
+<p>You start with one base time and every new medal adds another. The faster you get it, the more it adds, up to double: <code>base + saved² / base</code>, where "saved" is what was left of the base. Being slow never subtracts. The clock holds 99:59 at most. A 3, 2, 1 countdown runs before it starts.</p>
+
+<h2>Hearts</h2>
+<ul>
+<li>You have <strong>three hearts</strong>.</li>
+<li>Running out of time costs a whole one and takes you back to the last checkpoint.</li>
+<li>Restarting with a double tap costs half. With the last half left, the double tap is blocked.</li>
+<li>Holding restarts the whole time attack, with the same seed.</li>
+</ul>
+
+<h2>Separate from your game</h2>
+<p>Medals earned in time attack belong to that run: your normal game waits untouched. Beating all five time attacks earns <a href="personalizacion.html">obsidian</a>.</p>
+</article>
+
+<footer class="panel pie">
+  <p class="fila">
+    <a href="../">Game page</a>
+    <a href="../../privacidad.html#en">Privacy policy</a>
+    <a href="../../terminos.html#en">Terms of service</a>
+    <a href="../../../">gamaerry</a>
+  </p>
+  <p>© 2026 gamaerry</p>
+</footer>
+</main>
+</body>
+</html>

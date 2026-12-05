@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Pixelify Sans";
-  src: url("PixelifySans-VariableFont_wght.ttf") format("truetype");
+  src: url("PixelifySans.ttf") format("truetype");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -53,10 +53,10 @@ h1 { font-size: 2rem; margin: 0 0 8px; }
 h2 { font-size: 1.25rem; margin: 40px 0 12px; }
 h3 { font-size: 1.05rem; margin: 0 0 4px; }
 
-/* Pixelify Sans es mas baja que la letra del sistema: se agranda para que el titulo destaque */
-.pixel { font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 600; letter-spacing: .02em; }
-h1.pixel { font-size: 3rem; line-height: 1.1; }
-h3.pixel { font-size: 1.9rem; line-height: 1.1; margin-bottom: 4px; }
+/* Pixelify Sans (SIL OFL, ver PixelifySans-OFL.txt) solo en los titulos */
+.pixel { font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; font-variant-ligatures: none; letter-spacing: .02em; }
+h1.pixel { font-size: 2.6rem; line-height: 1.1; }
+h3.pixel { font-size: 1.6rem; line-height: 1.1; margin-bottom: 4px; }
 
 .subtitulo { color: var(--texto-suave); margin: 0; }
 
@@ -75,14 +75,24 @@ h3.pixel { font-size: 1.9rem; line-height: 1.1; margin-bottom: 4px; }
   gap: 20px;
   align-items: center;
 }
-.destacado img {
-  width: 96px;
-  height: 96px;
-  border-radius: 20px;
-  image-rendering: pixelated;
-  flex-shrink: 0;
-}
+.destacado { position: relative; }
+.destacado:hover, .destacado:focus-within { border-color: var(--acento); }
+.destacado > img { width: 75px; height: 93px; image-rendering: pixelated; flex-shrink: 0; }
 .destacado p { margin: 4px 0 12px; }
+.destacado h3 { margin: 0 0 8px; line-height: 0; }
+.destacado .letras { width: 172px; height: 40px; image-rendering: pixelated; }
+/* el enlace de las letras cubre toda la tarjeta; el boton de Play queda encima */
+.cubre::after { content: ""; position: absolute; inset: 0; }
+/* el mismo boton verde de la pagina de Rompecocos (rompecocos/web/juego.css) */
+a.boton-play {
+  position: relative; display: inline-block; font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500;
+  font-variant-ligatures: none; font-size: 1.35rem; text-decoration: none; color: #fff4ec; padding: 8px 18px;
+  border: 3px solid #000; border-radius: 8px; background: #6abe30; text-shadow: 0 2px 0 #274a10;
+  box-shadow: inset 0 3px 0 #86d44e, inset 0 -5px 0 #457a1f;
+}
+a.boton-play:hover { filter: brightness(1.1); }
+a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457a1f; }
+@media (max-width: 420px) { a.boton-play { font-size: 1.05rem; padding: 8px 12px; } }
 
 .enlaces { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 
@@ -131,5 +141,5 @@ footer {
 @media (max-width: 520px) {
   .destacado { flex-direction: column; align-items: flex-start; }
   h1 { font-size: 1.6rem; }
-  h1.pixel { font-size: 2.4rem; }
+  h1.pixel { font-size: 2.1rem; }
 }

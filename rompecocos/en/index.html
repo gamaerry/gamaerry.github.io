@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Generado por herramientas/generar.py: no editar a mano. -->
+<html lang="en" class="rompecocos">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rompecocos · sliding puzzle with many solutions</title>
+<meta name="description" content="Sliding tile puzzle for Android: 74 medals, day and night modes, time attack and multiplayer. No ads.">
+<link rel="canonical" href="https://gamaerry.dev/rompecocos/en/">
+<link rel="alternate" hreflang="es" href="https://gamaerry.dev/rompecocos/">
+<link rel="alternate" hreflang="en" href="https://gamaerry.dev/rompecocos/en/">
+<link rel="alternate" hreflang="x-default" href="https://gamaerry.dev/rompecocos/">
+<meta property="og:title" content="Rompecocos · sliding puzzle with many solutions">
+<meta property="og:description" content="Sliding tile puzzle for Android: 74 medals, day and night modes, time attack and multiplayer. No ads.">
+<meta property="og:image" content="https://gamaerry.dev/rompecocos/web/img/tarjeta.png">
+<meta property="og:url" content="https://gamaerry.dev/rompecocos/en/">
+<link rel="icon" href="../web/../icono.png">
+<link rel="stylesheet" href="../web/juego.css">
+<script src="../web/tema.js"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<header class="barra">
+  <div class="barra-dentro">
+    <a class="marca" href="#inicio"><img class="icono" src="../web/img/trofeo.png" alt="" width="39" height="48"><img class="letras" src="../web/img/letras.png" alt="Rompecocos" width="129" height="30"></a>
+    <nav aria-label="Sections">
+      <ul class="secciones">
+        <li><a href="#soluciones">Solutions</a></li>
+        <li><a href="#dia-y-noche">Day and night</a></li>
+        <li><a href="#modos">Modes</a></li>
+        <li><a href="#multijugador">Multiplayer</a></li>
+        <li><a href="#personalizacion">Boards</a></li>
+        <li><a href="#competir">Compete</a></li>
+        <li><a href="#preguntas">FAQ</a></li>
+        <li><a href="wiki/">Wiki</a></li>
+      </ul>
+    </nav>
+    <a class="idioma a-es" href="../" hreflang="es" lang="es" aria-label="Versión en español" title="Versión en español"></a>
+    <button type="button" class="boton-dia solo-js" aria-label="Night mode" aria-pressed="false"></button>
+  </div>
+</header>
+
+<main class="contenido" id="contenido">
+
+<section class="panel portada" id="inicio">
+  <div class="portada-texto">
+    <h1><img class="logo" src="../web/img/logo.png" alt="Rompecocos" width="430" height="391"></h1>
+    <p class="lema">The sliding tile puzzle with <strong>many solutions</strong>: each one is a medal.</p>
+    <p class="fila"><a class="boton oro" href="https://play.google.com/store/apps/details?id=gamaerry.ochofichas">Get it on Google Play</a></p>
+    <p>Free, no ads, no purchases. For Android.</p>
+  </div>
+  <div class="juego">
+    <p class="franja" id="franja" aria-live="polite">Sort the tiles by sliding them through the gap.</p>
+    <div id="tablero" tabindex="0" role="application" aria-label="3 by 3 board. Move with the arrows or WASD; with Shift you move the whole line.">
+      <noscript><img src="../web/img/capturas/en/espiral3-640.webp" alt="3×3 board solved as a spiral"></noscript>
+    </div>
+    <div class="mandos solo-js">
+      <button type="button" class="boton-dia" aria-label="Night mode" aria-pressed="false"></button>
+      <button type="button" class="boton" id="pista">Hint</button>
+      <button type="button" class="boton" id="revolver">Shuffle</button>
+      <button type="button" class="boton-girar" id="girar" aria-label="Rotate the board"></button>
+    </div>
+    <div class="medallero solo-js" id="medallero" role="group" aria-label="3 by 3 medals: pick one as your goal"></div>
+  </div>
+</section>
+
+<section class="panel" id="soluciones">
+  <h2>Many solutions</h2>
+  <p>Think a sliding tile puzzle has only one solution? Here every board can be solved in many different ways, up to 24, and each one is a medal. There are <strong>74 medals</strong> in all. <a href="wiki/medallas.html">See them all</a>.</p>
+  <div class="rejilla">
+    <article class="solucion"><div data-demo="0"></div><h3>Increasing order by rows</h3></article>
+    <article class="solucion"><div data-demo="1"></div><h3>Increasing serpentine by rows</h3></article>
+    <article class="solucion"><div data-demo="2"></div><h3>Increasing clockwise spiral</h3></article>
+    <article class="solucion"><div data-demo="12"></div><h3>Increasing leftward diagonal order</h3></article>
+    <article class="solucion"><div data-demo="14"></div><h3>Odd-even order by rows</h3></article>
+  </div>
+</section>
+
+<section class="panel" id="dia-y-noche">
+  <h2>Day and night</h2>
+  <p>It's not just a dark theme. <strong>Each mode has its own medals</strong>, and the other mode's become impossible… or so they say.</p>
+  <div class="dos">
+    <figure><img src="../web/img/capturas/en/dia4-640.webp" srcset="../web/img/capturas/en/dia4-640.webp 640w, ../web/img/capturas/en/dia4-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="4×4 board in day mode"><figcaption>Day</figcaption></figure>
+    <figure><img src="../web/img/capturas/en/noche4-640.webp" srcset="../web/img/capturas/en/noche4-640.webp 640w, ../web/img/capturas/en/noche4-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="4×4 board in night mode"><figcaption>Night</figcaption></figure>
+  </div>
+  <p class="fila solo-js"><button type="button" class="boton-dia grande" aria-label="Night mode" aria-pressed="false"></button> Try it: the whole page changes.</p>
+</section>
+
+<section class="panel" id="modos">
+  <h2>Game modes</h2>
+  <div class="modo">
+    <div>
+      <h3>Four boards</h3>
+      <p>Start with a 2×2 you can learn in four moves and work your way up to 5×5. One medal unlocks the next size.</p>
+    </div>
+    <figure><img src="../web/img/capturas/en/panel4-640.webp" srcset="../web/img/capturas/en/panel4-640.webp 640w, ../web/img/capturas/en/panel4-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="4×4 board next to its medal panel"></figure>
+  </div>
+  <div class="modo">
+    <div>
+      <h3>Color sprint</h3>
+      <p>Build the target color pattern in the center; as soon as you do, another appears. Medals reward streaks from 2 to 4096. It unlocks with a 5×5 medal.</p>
+    </div>
+    <figure><img src="../web/img/capturas/en/color-640.webp" srcset="../web/img/capturas/en/color-640.webp 640w, ../web/img/capturas/en/color-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="A Color sprint game"></figure>
+  </div>
+  <div class="modo">
+    <div>
+      <h3>Time attack</h3>
+      <p>Win a board's medals before time runs out. Each medal gives you extra seconds and you have <strong>three hearts</strong>. It unlocks once you complete that board's medals (in Color sprint, the first six).</p>
+    </div>
+    <figure><img src="../web/img/capturas/en/contrarreloj-640.webp" srcset="../web/img/capturas/en/contrarreloj-640.webp 640w, ../web/img/capturas/en/contrarreloj-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Time attack with three hearts and the time left"></figure>
+  </div>
+</section>
+
+<section class="panel" id="multijugador">
+  <h2>Multiplayer: up to 6</h2>
+  <div class="modo">
+    <div>
+      <ul>
+        <li><strong>On the same network</strong>, without Internet: nearby rooms or a code.</li>
+        <li><strong>Online</strong>, with a code.</li>
+        <li><strong>Blitz:</strong> race the clock.</li>
+        <li><strong>Loot:</strong> steal medals. You can combine both.</li>
+        <li>Rival panel, podium and rematch. If your connection drops, you can come back.</li>
+      </ul>
+      <p>It unlocks with your first Color sprint medal. No name or account needed.</p>
+    </div>
+    <figure><img src="../web/img/capturas/en/multijugador-640.webp" srcset="../web/img/capturas/en/multijugador-640.webp 640w, ../web/img/capturas/en/multijugador-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="A multiplayer game showing the rivals' boards"></figure>
+  </div>
+</section>
+
+<section class="panel" id="personalizacion">
+  <h2>Customize your boards</h2>
+  <p>A material, frame and background for each board: eight materials and 33 backgrounds. You earn everything by playing.</p>
+  <div class="vestidor solo-js">
+    <div id="vestido" tabindex="0" role="application" aria-label="Sample board; move it with the arrows"></div>
+    <div>
+      <h3>Material</h3>
+      <div class="muestras" id="materiales"></div>
+      <p id="requisito" aria-live="polite"></p>
+      <h3>Some backgrounds</h3>
+      <div class="muestras" id="tapices"></div>
+      <button type="button" class="interruptor" role="switch" id="ver-fichas" aria-checked="true"><span class="riel"></span>Tiles on</button>
+    </div>
+  </div>
+  <div class="dos">
+    <figure><img src="../web/img/capturas/en/obsidiana-640.webp" srcset="../web/img/capturas/en/obsidiana-640.webp 640w, ../web/img/capturas/en/obsidiana-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Obsidian board"><figcaption>Obsidian</figcaption></figure>
+    <figure><img src="../web/img/capturas/en/personalizacion-640.webp" srcset="../web/img/capturas/en/personalizacion-640.webp 640w, ../web/img/capturas/en/personalizacion-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Material and background selection"><figcaption>The customization screen</figcaption></figure>
+  </div>
+</section>
+
+<section class="panel" id="competir">
+  <h2>Beat your record</h2>
+  <ul>
+    <li>Optional <strong>timer</strong> and your best time for each medal.</li>
+    <li><strong>Seeds:</strong> deterministic games to practice the same board or share it (3×3 and up).</li>
+    <li><strong>Google Play Games</strong> (optional): 21 achievements and leaderboards. Seeded games are not ranked.</li>
+    <li>In <strong>15 languages</strong>, with color blindness symbols and vibration you can turn off.</li>
+  </ul>
+</section>
+
+<section class="panel" id="preguntas">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Do I need Internet?</summary><p>Not to play. Multiplayer works on the same network without Internet; you only need it to play remotely and for Google Play Games.</p></details>
+  <details><summary>Are there ads or purchases?</summary><p>No. Neither ads nor purchases.</p></details>
+  <details><summary>Where is my game saved?</summary><p>On your device, and it saves itself. It is deleted if you uninstall the game or clear its data.</p></details>
+  <details><summary>How do I unlock the other boards and modes?</summary><p>One medal unlocks the next board size and a 5×5 medal unlocks Color sprint. Time attack unlocks once you complete a board's medals, and multiplayer with the first Color sprint medal.</p></details>
+  <details><summary>Do I have to sign in?</summary><p>No. Without a Play Games session the game works the same, just without its achievements and leaderboards.</p></details>
+  <details><summary>Why does a medal look dimmed?</summary><p>It belongs to the other mode. Switch between day and night with the sun and moon button.</p></details>
+</section>
+
+<footer class="panel pie">
+  <h2>Ready?</h2>
+  <p class="fila"><a class="boton oro" href="https://play.google.com/store/apps/details?id=gamaerry.ochofichas">Get it on Google Play</a></p>
+  <details><summary>New in 1.3.0</summary><p>Multiplayer for up to 6, time attack, board customization, 15 languages and 11 new Play Games achievements.</p></details>
+  <p class="fila">
+    <a href="wiki/">Wiki</a>
+    <a href="../privacidad.html#en">Privacy policy</a>
+    <a href="../terminos.html#en">Terms of service</a>
+    <a href="../../">gamaerry</a>
+  </p>
+  <p>© 2026 gamaerry</p>
+</footer>
+
+</main>
+<script src="../web/datos-tablero.en.js"></script>
+<script src="../web/tablero.js"></script>
+<script src="../web/portada.js"></script>
+</body>
+</html>

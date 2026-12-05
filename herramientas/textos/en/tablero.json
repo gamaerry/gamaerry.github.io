@@ -1,0 +1,64 @@
+{
+  "esquinas": [
+    "the top left",
+    "the top right",
+    "the bottom right",
+    "the bottom left"
+  ],
+  "movimiento": "{n} move",
+  "movimientos": "{n} moves",
+  "conseguida": "Medal unlocked: {nombre}",
+  "repetida": "Medal earned again: {nombre}",
+  "desde": " (from {esquina})",
+  "rebelde": ". Rebel! It belonged to the other mode.",
+  "sinConseguir": "{nombre}",
+  "yaConseguida": "{nombre}, unlocked",
+  "deOtroModo": ", impossible in this mode from the usual corner",
+  "imposible": "{nombre}: impossible in {modo} mode… or so they say.",
+  "dia": "day",
+  "noche": "night",
+  "meta": "Goal: {nombre}",
+  "revuelto": "Fully shuffled. Good luck!",
+  "yaArmado": "Already solved. Pick another medal.",
+  "sinCamino": "That medal can't be built from here. Pick another.",
+  "cambioModo": "Now in {modo} mode: other medals, another board.",
+  "inicio": "Slide the tiles and build a medal.",
+  "ficha": "Tile {n}",
+  "material": "Material: {nombre}",
+  "tapiz": "Background: {nombre}",
+  "sinTapiz": "no background",
+  "materiales": [
+    [
+      "Classic",
+      "comes with the game."
+    ],
+    [
+      "Bronze",
+      "earned with every 3×3 medal."
+    ],
+    [
+      "Silver",
+      "earned with every 4×4 medal."
+    ],
+    [
+      "Gold",
+      "earned with every 5×5 medal."
+    ],
+    [
+      "Platinum",
+      "earned with 6 Color sprint medals."
+    ],
+    [
+      "Platinum with stones",
+      "earned with all 12 Color sprint medals."
+    ],
+    [
+      "Obsidian",
+      "earned by beating all five time attacks."
+    ],
+    [
+      "Marble",
+      "the top prize: every Play Games achievement."
+    ]
+  ]
+}

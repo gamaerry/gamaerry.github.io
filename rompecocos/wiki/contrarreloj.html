@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Generado por herramientas/generar.py: no editar a mano. -->
+<html lang="es" class="rompecocos">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrarreloj · Wiki de Rompecocos</title>
+<meta name="description" content="Reloj, corazones y tiempos base de cada tablero.">
+<link rel="canonical" href="https://gamaerry.dev/rompecocos/wiki/contrarreloj.html">
+<link rel="alternate" hreflang="es" href="https://gamaerry.dev/rompecocos/wiki/contrarreloj.html">
+<link rel="alternate" hreflang="en" href="https://gamaerry.dev/rompecocos/en/wiki/contrarreloj.html">
+<link rel="alternate" hreflang="x-default" href="https://gamaerry.dev/rompecocos/wiki/contrarreloj.html">
+<meta property="og:title" content="Contrarreloj · Wiki de Rompecocos">
+<meta property="og:description" content="Reloj, corazones y tiempos base de cada tablero.">
+<meta property="og:image" content="https://gamaerry.dev/rompecocos/web/img/tarjeta.png">
+<meta property="og:url" content="https://gamaerry.dev/rompecocos/wiki/contrarreloj.html">
+<link rel="icon" href="../web/../icono.png">
+<link rel="stylesheet" href="../web/juego.css">
+<link rel="stylesheet" href="../web/diagramas.css">
+<script src="../web/tema.js"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-dentro">
+    <a class="marca" href="../" title="Página del juego"><img class="icono" src="../web/img/trofeo.png" alt="" width="39" height="48"><img class="letras" src="../web/img/letras.png" alt="Rompecocos" width="129" height="30"></a>
+    <a class="idioma a-en" href="../en/wiki/contrarreloj.html" hreflang="en" lang="en" aria-label="English version" title="English version"></a>
+    <button type="button" class="boton-dia solo-js" aria-label="Modo noche" aria-pressed="false"></button>
+  </div>
+</header>
+
+<main class="contenido" id="contenido">
+<nav class="indice-wiki" aria-label="Páginas de la wiki">
+  <ul><li><a href="./">Inicio</a></li><li><a href="basicos.html">Básicos</a></li><li><a href="medallas.html">Medallas</a></li><li><a href="trucos.html">Trucos</a></li><li><a href="color-sprint.html">Color sprint</a></li><li><a href="contrarreloj.html" aria-current="page">Contrarreloj</a></li><li><a href="multijugador.html">Multijugador</a></li><li><a href="personalizacion.html">Personalización</a></li><li><a href="logros.html">Logros</a></li><li><a href="semillas-y-ajustes.html">Ajustes</a></li><li><a href="consejos.html">Consejos</a></li><li><a href="novedades.html">Novedades</a></li></ul>
+</nav>
+
+<article class="panel wiki">
+<h1>Contrarreloj</h1>
+<p>Gana <strong>las medallas de un tablero en una sola partida</strong> contra un reloj que se recarga. Se activa con el interruptor del reloj de arena.</p>
+<figure><img src="../web/img/capturas/es/contrarreloj-640.webp" srcset="../web/img/capturas/es/contrarreloj-640.webp 640w, ../web/img/capturas/es/contrarreloj-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 520px" width="640" height="300" loading="lazy" alt="Contrarreloj con tres corazones y el tiempo restante"></figure>
+
+<h2>Requisito y meta</h2>
+<p>Para abrirlo necesitas tener ya las medallas que pide: las 2 del 2×2, las 12 del 3×3, las 24 del 4×4 o del 5×5, y las <strong>6 primeras</strong> de Color sprint (hasta 64 arreglos seguidos).</p>
+
+<h2>El tiempo</h2>
+<table><tbody><tr><th>2×2</th><td>2 s por medalla</td></tr><tr><th>3×3</th><td>12 s por medalla</td></tr><tr><th>4×4</th><td>36 s por medalla</td></tr><tr><th>5×5</th><td>110 s por medalla</td></tr><tr><th>Color sprint</th><td>29 s por arreglo</td></tr></tbody></table>
+<p>Empiezas con un tiempo base y cada medalla nueva suma otro. Cuanto más rápido la saques, más suma, hasta el doble: <code>base + ahorro² / base</code>, donde el ahorro es lo que te sobró de la base. Tardar de más no resta. El reloj acumula como mucho 99:59. Antes de que corra sale una cuenta de 3, 2, 1.</p>
+
+<h2>Corazones</h2>
+<ul>
+<li>Tienes <strong>tres corazones</strong>.</li>
+<li>Quedarte sin tiempo cuesta uno entero y vuelves al último punto de control.</li>
+<li>Reiniciar con doble toque cuesta medio. Con la última mitad, el doble toque se bloquea.</li>
+<li>Dejar presionado empieza el contrarreloj desde el principio, con la misma semilla.</li>
+</ul>
+
+<h2>Aparte de tu partida</h2>
+<p>Las medallas ganadas en contrarreloj son de esa partida: tu partida normal te espera intacta. Superar los cinco contrarrelojes da la <a href="personalizacion.html">obsidiana</a>.</p>
+</article>
+
+<footer class="panel pie">
+  <p class="fila">
+    <a href="../">Página del juego</a>
+    <a href="../privacidad.html">Política de privacidad</a>
+    <a href="../terminos.html">Términos de servicio</a>
+    <a href="../../">gamaerry</a>
+  </p>
+  <p>© 2026 gamaerry</p>
+</footer>
+</main>
+</body>
+</html>

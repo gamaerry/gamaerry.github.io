@@ -1,0 +1,127 @@
+{
+  "paginas": {
+    "index": [
+      "Rompecocos Wiki",
+      "Home",
+      "Everything about Rompecocos: medals, modes, customization, achievements and tricks."
+    ],
+    "basicos": [
+      "Basics and controls",
+      "Basics",
+      "How tiles move, boards, day and night, controls and restart."
+    ],
+    "medallas": [
+      "The medals",
+      "Medals",
+      "The Rompecocos medals, with their pattern and mode."
+    ],
+    "trucos": [
+      "Tricks and secrets",
+      "Tricks",
+      "Rebel, Matryoshka and developer mode. Contains spoilers."
+    ],
+    "color-sprint": [
+      "Color sprint",
+      "Color sprint",
+      "Build the color pattern and keep your streak."
+    ],
+    "contrarreloj": [
+      "Time attack",
+      "Time attack",
+      "Clock, hearts and base times for each board."
+    ],
+    "multijugador": [
+      "Multiplayer",
+      "Multiplayer",
+      "Rooms, Blitz and Loot modes, and how to win."
+    ],
+    "personalizacion": [
+      "Customization",
+      "Customization",
+      "Materials, frames and backgrounds, and how to earn them."
+    ],
+    "logros": [
+      "Achievements and leaderboards",
+      "Achievements",
+      "The Google Play Games achievements and their conditions."
+    ],
+    "semillas-y-ajustes": [
+      "Seeds, records and settings",
+      "Settings",
+      "Seeds, timer, settings and languages."
+    ],
+    "consejos": [
+      "In-game tips",
+      "Tips",
+      "Every tip shown in the bottom strip."
+    ],
+    "novedades": [
+      "What's new",
+      "What's new",
+      "What came with version 1.3.0."
+    ]
+  },
+  "t": {
+    "titulo": "{pagina} · Rompecocos Wiki",
+    "saltar": "Skip to content",
+    "secciones": "Wiki pages",
+    "modo": "Night mode",
+    "otroIdioma": "Versión en español",
+    "juego": "Game page",
+    "privacidad": "Privacy policy",
+    "terminos": "Terms of service",
+    "dia": "Day",
+    "noche": "Night",
+    "tablero": "{n}×{n} board",
+    "color": "Color sprint",
+    "diagrama": "{nombre}, {n}×{n} board",
+    "cuenta": "{total} medals: {dia} by day and {noche} by night.",
+    "cuentaColor": "{total} medals, the same by day and by night.",
+    "libre": "Free from the start",
+    "requisito": "{n} medals on {tablero}",
+    "requisitoUna": "1 medal on {tablero}",
+    "puntos": "{n} points",
+    "secreto": "Secret",
+    "pasos": "Progresses in {n} steps",
+    "multijugador": "Multiplayer",
+    "claveColor": "Color sprint",
+    "segundos": "{n} s",
+    "porMedalla": "per medal",
+    "porArreglo": "per pattern"
+  },
+  "tapices": {
+    "sol": "Sun",
+    "luna": "Moon",
+    "mandala": "Mandala",
+    "trenzado": "Braid",
+    "constelaciones_a": "Constellations A",
+    "constelaciones_b": "Constellations B",
+    "constelaciones_c": "Constellations C",
+    "constelaciones_d": "Constellations D",
+    "rosa_vientos": "Compass rose",
+    "arlequin": "Harlequin",
+    "runas": "Runes",
+    "animales": "Animals",
+    "naturaleza": "Nature",
+    "anillos": "Tree rings",
+    "olas": "Waves",
+    "sistema_solar": "Solar system",
+    "copos": "Snowflakes",
+    "palos": "Card suits",
+    "dados": "Dice",
+    "circuito": "Circuit",
+    "invasores": "Invaders",
+    "tetrominos": "Tetrominoes",
+    "colmena": "Honeycomb",
+    "ajedrez": "Chess",
+    "buscaminas": "Minesweeper",
+    "stardew": "Stardew Valley",
+    "undertale": "Undertale",
+    "et": "E.T. (Atari)",
+    "snake_nokia": "Nokia Snake",
+    "pong": "Pong",
+    "mesa": "Board games",
+    "ola_kanagawa": "The Great Wave off Kanagawa",
+    "noche_estrellada": "The Starry Night"
+  }
+}

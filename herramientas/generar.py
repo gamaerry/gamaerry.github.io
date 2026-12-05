@@ -25,9 +25,9 @@ FOTOS = {
 }
 PORTADAS = {
     "es": {"titulo": "Rompecocos · rompecabezas deslizante con muchas soluciones",
-           "descripcion": "Rompecabezas deslizante para Android: 74 medallas, modo día y noche, contrarreloj y multijugador. Sin anuncios."},
+           "descripcion": "Rompecabezas deslizante para Android: 79 medallas, modo día y noche, contrarreloj y multijugador. Sin anuncios."},
     "en": {"titulo": "Rompecocos · sliding puzzle with many solutions",
-           "descripcion": "Sliding tile puzzle for Android: 74 medals, day and night modes, time attack and multiplayer. No ads."},
+           "descripcion": "Sliding tile puzzle for Android: 79 medals, day and night modes, time attack and multiplayer. No ads."},
 }
 CARPETAS = {"es": "", "en": "en/"}
 IDIOMAS = list(CARPETAS)

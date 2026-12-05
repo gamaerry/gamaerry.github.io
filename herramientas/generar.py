@@ -70,12 +70,6 @@ def css_diagramas():
     return "\n".join(reglas) + "\n"
 
 
-def de_dia(orden):
-    """Paridad en tableros de lado impar: de día las inversiones son pares."""
-    n = [x for x in orden if x]
-    return sum(a > b for i, a in enumerate(n) for b in n[i + 1:]) % 2 == 0
-
-
 def piezas_wiki(datos, idioma, textos, tablero, web):
     t, medallas = textos["t"], datos["medallas"]
     nombre = lambda x: x["nombre"][idioma]
@@ -101,8 +95,6 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
 
     rebelde = "".join(ficha_medalla(datos["giros"]["3"][1][i], not medallas["3"][i]["dia"], nombre(medallas["3"][i]), 3,
                                     modo(not medallas["3"][i]["dia"])) for i in (0, 1))
-    centro, fuera = medallas["3"][0]["patron"], iter(range(9, 25))
-    matrioska = [centro[(i // 5 - 1) * 3 + i % 5 - 1] if 0 < i // 5 < 4 and 0 < i % 5 < 4 else next(fuera) for i in range(25)]
 
     materiales = "".join(
         f'<figure class="medalla-wiki">{diagrama(medallas["3"][0]["patron"], True, n, m)}'
@@ -140,7 +132,6 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
                      f'<span>{textos["paginas"][p][2]}</span></a></li>' for p in PAGINAS_WIKI[1:])
     return {"indice": f'<ul class="indice">{indice}</ul>', "medallas": "\n".join(secciones), "medallas_color": lista_color,
             "rebelde": f'<div class="rejilla-medallas">{rebelde}</div>',
-            "matrioska": '<div class="rejilla-medallas l5">' + ficha_medalla(matrioska, de_dia(matrioska), "Matrioska" if idioma == "es" else "Matryoshka", 5, modo(de_dia(matrioska))) + "</div>",
             "materiales": f'<div class="rejilla-medallas">{materiales}</div>',
             "tapices": f'<div class="rejilla-tapices">{"".join(tapices)}</div>',
             "logros": logros(False), "logros_multi": logros(True),

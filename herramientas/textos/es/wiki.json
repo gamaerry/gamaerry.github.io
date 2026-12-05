@@ -3,7 +3,7 @@
     "index": ["Wiki de Rompecocos", "Inicio", "Todo sobre Rompecocos: medallas, modos, personalización, logros y trucos."],
     "basicos": ["Lo básico y los controles", "Básicos", "Cómo se mueven las fichas, tableros, día y noche, controles y reinicio."],
     "medallas": ["Las medallas", "Medallas", "Las medallas de Rompecocos, con su patrón y su modo."],
-    "trucos": ["Trucos y secretos", "Trucos", "Rebelde, Matrioska y el modo desarrollador. Contiene spoilers."],
+    "trucos": ["Trucos y secretos", "Trucos", "Rebelde y el modo desarrollador. Contiene spoilers."],
     "color-sprint": ["Color sprint", "Color sprint", "Arma el arreglo de colores y encadena rachas."],
     "contrarreloj": ["Contrarreloj", "Contrarreloj", "Reloj, corazones y tiempos base de cada tablero."],
     "multijugador": ["Multijugador", "Multijugador", "Salas, modos Blitz y Botín, y cómo se gana."],

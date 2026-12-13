@@ -117,8 +117,9 @@ def girar(tablero, n):
     return [tablero[(n - 1 - c) * n + f] for f in range(n) for c in range(n)]
 
 
-def patrones_por_giro(patrones, gemelo, dimension):
-    """Igual que Nivel._get_patrones: [giro][medalla]."""
+def patrones_por_giro(patrones, gemelo, dimension, pares=(), giros_pares=()):
+    """Igual que Nivel._get_patrones: [giro][medalla]. En los giros_pares se intercambian los pares de ordenados
+    diagonales (izquierda/derecha es la direccion real en que se recorre cada diagonal)."""
     actuales, giros = patrones, []
     for r in range(4):
         if dimension == 2 and r:
@@ -131,6 +132,11 @@ def patrones_por_giro(patrones, gemelo, dimension):
             for i, p in enumerate(actuales):
                 nuevos[gemelo[i]] = p
             giros.append(nuevos)
+        if r in giros_pares and len(actuales) > 21:
+            lista = list(giros[r])
+            for a, b in pares:
+                lista[a], lista[b] = lista[b], lista[a]
+            giros[r] = lista
         actuales = [girar(p, dimension) if p else p for p in actuales]
     return giros
 
@@ -149,6 +155,8 @@ def main():
     pers = "scripts/personalizacion.gd"
     patrones = constante(nivel, "LOGROS_POR_DIMENSION")
     gemelo = constante(nivel, "_GEMELO_VISUAL_GIRO_IMPAR")
+    pares = constante(nivel, "_PARES_ORDENADOS_DIAGONALES")
+    giros_pares = constante(nivel, "_GIROS_CON_PARES_INTERCAMBIADOS")
     orden = constante(glob, "ORDEN_LOGROS")
     por_dimension = constante(glob, "MEDALLAS_POR_DIMENSION")
     nombres = constante(texto, "NOMBRES_MEDALLAS")
@@ -165,7 +173,7 @@ def main():
     assert [len(medallas[d]) for d in (2, 3, 4, 5)] + [len(medallas_color)] == [2, 12, 24, 24, 12], "medallas"
     assert total == 74
 
-    giros = {d: patrones_por_giro(patrones[d], gemelo, d) for d in (2, 3, 4, 5)}
+    giros = {d: patrones_por_giro(patrones[d], gemelo, d, pares, giros_pares) for d in (2, 3, 4, 5)}
     volcado = json.loads((AQUI / "volcado.json").read_text())
     for d in (2, 3, 4, 5):
         for r in range(4):

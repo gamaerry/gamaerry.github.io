@@ -172,7 +172,8 @@ def enlace_idioma(relativa, idioma, etiqueta):
 def main():
     datos = leer_json("datos.json")
     medallas = datos["medallas"]
-    total = sum(map(len, medallas.values())) + len(datos["color"])
+    contrarrelojes = len(medallas) + 1  # una medalla por tablero superado en contrarreloj, Color sprint incluido
+    total = sum(map(len, medallas.values())) + len(datos["color"]) + contrarrelojes
     cuentas = {"total_medallas": total, "total_tapices": len(datos["tapices"]), "total_logros": len(datos["logros"]),
                "total_consejos": len(datos["consejos"]["es"])}
     (SITIO / "web/diagramas.css").write_text(css_diagramas())

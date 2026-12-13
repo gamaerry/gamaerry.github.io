@@ -216,6 +216,26 @@ summary { cursor: pointer; font-family: "Pixelify Sans", system-ui, sans-serif; 
 .wiki h2 { margin-top: 32px; scroll-margin-top: 96px; }
 .wiki table { width: 100%; border-collapse: collapse; margin: 12px 0; }
 .wiki th, .wiki td { border: 2px solid rgb(143 86 59 / .6); padding: 6px 8px; text-align: left; vertical-align: top; }
+/* fichas-boton de los ajustes (32 x 32, al doble) */
+.wiki table.ajustes td { vertical-align: middle; }
+.wiki .ajuste { display: inline-block; width: 64px; height: 64px; margin-right: 10px; vertical-align: middle;
+  background: center / 64px 64px no-repeat; image-rendering: pixelated; }
+.ajuste.a-foco { background-image: url("img/ajustes/foco.png"); }
+.ajuste.a-crono { background-image: url("img/ajustes/crono.png"); }
+.ajuste.a-daltonismo { background-image: url("img/ajustes/daltonismo.png"); }
+.ajuste.a-vibracion { background-image: url("img/ajustes/vibracion.png"); }
+.ajuste.a-inversiones { background-image: url("img/ajustes/inversiones.png"); }
+.ajuste.a-movimientos { background-image: url("img/ajustes/movimientos.png"); }
+.ajuste.a-animacion { background-image: url("img/ajustes/animacion.png"); }
+.ajuste.a-escala { background-image: url("img/ajustes/escala.png"); }
+html[data-modo="noche"] .ajuste.a-foco { background-image: url("img/ajustes/foco_noche.png"); }
+html[data-modo="noche"] .ajuste.a-crono { background-image: url("img/ajustes/crono_noche.png"); }
+html[data-modo="noche"] .ajuste.a-daltonismo { background-image: url("img/ajustes/daltonismo_noche.png"); }
+html[data-modo="noche"] .ajuste.a-vibracion { background-image: url("img/ajustes/vibracion_noche.png"); }
+html[data-modo="noche"] .ajuste.a-inversiones { background-image: url("img/ajustes/inversiones_noche.png"); }
+html[data-modo="noche"] .ajuste.a-movimientos { background-image: url("img/ajustes/movimientos_noche.png"); }
+html[data-modo="noche"] .ajuste.a-animacion { background-image: url("img/ajustes/animacion_noche.png"); }
+html[data-modo="noche"] .ajuste.a-escala { background-image: url("img/ajustes/escala_noche.png"); }
 .wiki code { white-space: nowrap; }
 .wiki > figure { max-width: 640px; margin: 16px auto; }
 .aviso { border-left: 6px solid #f6c040; padding: 4px 12px; background: rgb(246 192 64 / .14); }

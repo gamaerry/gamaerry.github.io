@@ -42,6 +42,10 @@ for estado in ("normal", "hover", "pressed"):
 for nombre in ("girar_normal", "girar_pressed", "girar_noche_normal", "girar_noche_pressed"):
     copiar(IMG / f"botones/menu/{nombre}.png", f"img/{nombre}.png")
 copiar(IMG / "marco_unificha_chico.png", "img/interruptor.png")
+# fichas-boton del tablero de ajustes de Config, para la wiki
+for nombre in ("foco", "crono", "daltonismo", "vibracion", "inversiones", "movimientos", "animacion", "escala"):
+    copiar(IMG / f"{nombre}.png", f"img/ajustes/{nombre}.png")
+    copiar(IMG / f"{nombre}_noche.png", f"img/ajustes/{nombre}_noche.png")
 # la ficha del interruptor: la de semilla con la cara lisa
 for origen, destino in (("semilla_chico", "interruptor_ficha"), ("semilla_chico_noche", "interruptor_ficha_noche")):
     ficha = Image.open(IMG / f"{origen}.png").convert("RGBA")

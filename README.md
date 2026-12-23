@@ -2,7 +2,7 @@
 
 Portafolio personal, publicado con GitHub Pages en <https://gamaerry.dev/> (antes <https://gamaerry.github.io/>, que ahora redirige ahí).
 
-- `index.html` y `en/index.html`: portafolio y CV, en español e inglés. Se escriben a mano: **todo cambio va en los dos archivos**. Sus capturas y la imagen para compartir (`portada.png` y `portada-en.png`) están en `recursos/proyectos/`.
+- `index.html` y `en/index.html`: portafolio y CV, en español e inglés. Se escriben a mano: **todo cambio va en los dos archivos**. Sus capturas y la imagen para compartir (`portada.png` y `portada-en.png`) están en `res/`.
 - `rompecocos/`: página oficial y wiki del juego (español en la raíz, inglés en `en/`), su política de privacidad (`rompecocos/privacidad.html`) y sus términos de servicio (`rompecocos/terminos.html`), enlazados desde Google Play y Google Auth Platform.
 - `googleefb2f4fbfbb5024e.html`: archivo de verificación de Google Search Console. **No borrar**: si desaparece, Google retira la verificación del sitio.
 

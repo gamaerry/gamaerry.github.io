@@ -2,7 +2,7 @@
    El pixel art va a su tamaño nativo y se amplía con --k (un pixel del juego = --k pixeles CSS). */
 @font-face {
   font-family: "Pixelify Sans";
-  src: url("../../recursos/PixelifySans.ttf") format("truetype");
+  src: url("../../res/PixelifySans.ttf") format("truetype");
   font-weight: 400 700;
   font-display: swap;
 }

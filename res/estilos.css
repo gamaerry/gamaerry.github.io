@@ -141,6 +141,8 @@ a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457
 .cartel { position: relative; z-index: 1; flex: 0 0 44%; align-self: stretch; border-right: 1px solid var(--borde); }
 .cartel img { display: block; width: 100%; height: auto; }
 .producto .cuerpo { padding: 20px; }
+.producto h3 { margin: 0 0 10px; line-height: 0; }
+.producto .marca { max-width: 100%; height: auto; }
 .producto p { margin: 4px 0 12px; }
 .producto p:last-child { margin-bottom: 0; }
 .tarjeta:has(.cubre):hover, .tarjeta:has(.cubre):focus-within { border-color: var(--acento); }

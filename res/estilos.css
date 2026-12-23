@@ -90,6 +90,9 @@ a.boton-play {
   border: 3px solid #000; border-radius: 8px; background: #6abe30; text-shadow: 0 2px 0 #274a10;
   box-shadow: inset 0 3px 0 #86d44e, inset 0 -5px 0 #457a1f;
 }
+/* insignia oficial de Google Play, como en el sitio de Atarantani */
+a.insignia-play { position: relative; display: inline-block; }
+a.insignia-play img { display: block; width: 188px; height: auto; }
 a.boton-play:hover { filter: brightness(1.1); }
 a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457a1f; }
 @media (max-width: 420px) { a.boton-play { font-size: 1.05rem; padding: 8px 12px; } }

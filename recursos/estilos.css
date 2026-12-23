@@ -107,7 +107,7 @@ a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457
 }
 .boton:hover { opacity: .9; }
 
-.presentacion { margin: 12px 0; max-width: 56ch; }
+.presentacion { margin: 12px 0; }
 .tarjeta.otra { margin-top: 16px; }
 .detalle { margin: 0; color: var(--texto-suave); font-size: .95rem; }
 

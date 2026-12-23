@@ -5,7 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>gamaerry</title>
-  <meta name="description" content="Portafolio de Luis Gerardo (gamaerry): juegos, apps Android y herramientas.">
+  <meta name="description" content="Portafolio de Luis Gerardo Lopez Hernandez (gamaerry): aplicaciones web y móviles, juegos y una contribución al kernel de Linux.">
+  <link rel="canonical" href="https://gamaerry.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://gamaerry.dev/">
+  <meta property="og:title" content="Luis Gerardo Lopez Hernandez (gamaerry)">
+  <meta property="og:description" content="Indie developer. Aplicaciones web y para dispositivos móviles.">
+  <meta property="og:image" content="https://gamaerry.dev/recursos/proyectos/portada.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="rompecocos/icono.png">
   <link rel="stylesheet" href="recursos/estilos.css">
 </head>
@@ -14,16 +24,16 @@
   <main>
 
     <header>
-      <h1>Luis Gerardo <span class="subtitulo">(gamaerry)</span></h1>
-      <p class="subtitulo">Desarrollador independiente en México. Hago juegos, apps Android y herramientas que uso a
-        diario.</p>
+      <h1>Luis Gerardo Lopez Hernandez <span class="subtitulo">(gamaerry)</span></h1>
+      <p class="presentacion">Ingeniero en Sistemas Computacionales e Indie developer. Hago aplicaciones web y para
+        dispositivos móviles. Amante de la buena arquitectura de software.</p>
       <p class="enlaces">
         <a href="https://github.com/gamaerry">GitHub</a>
         <a href="mailto:gamaerry@gmail.com">gamaerry@gmail.com</a>
       </p>
     </header>
 
-    <h2>Juegos</h2>
+    <h2>Destacados</h2>
     <div class="tarjeta destacado">
       <img src="rompecocos/web/img/trofeo.png" alt="" width="75" height="93">
       <div>
@@ -36,44 +46,134 @@
       </div>
     </div>
 
+    <div class="tarjeta con-captura producto">
+      <a class="cartel" href="recursos/proyectos/atarantani-cartel.webp" title="Ver el cartel completo"><img
+          src="recursos/proyectos/atarantani.webp"
+          alt="Cartel de Atarantani para el 21 Congreso Estatal de Ciencia, Tecnología e Innovación" width="760"
+          height="929"></a>
+      <div class="cuerpo">
+        <h3><a class="cubre" href="https://atarantani-mx.web.app/">Atarantani</a></h3>
+        <p>Catálogo de pintura y artesanía de Michoacán: el comprador encuentra la pieza y le escribe directo a quien la
+          hizo, sin comisión. Sitio web y app Android nativa. Aceptado en cartel en el 21 CECTI.
+          Código privado.</p>
+        <p class="etiquetas"><span class="etiqueta">Firebase</span><span class="etiqueta">JavaScript</span><span
+            class="etiqueta">Kotlin</span><span class="etiqueta">Jetpack Compose</span></p>
+        <p><a class="boton-play" href="https://play.google.com/store/apps/details?id=mx.atarantani">Descargar en Google
+            Play</a></p>
+      </div>
+    </div>
+
+    <h2>Open source</h2>
+    <div class="tarjeta">
+      <h3><a href="https://git.kernel.org/torvalds/c/d933955c456e0573b40eae4f72a3af37ab1c15c3">Contribución al Kernel de Linux</a><span
+          class="etiqueta">C</span><span class="etiqueta">ALSA</span></h3>
+      <p class="detalle">Corrección de las bocinas internas del Acer Aspire AL16-31P, mudas porque el BIOS declara
+        desconectado el pin que usan. Incluida en Linux 7.4 y en la rama estable 7.3.y.</p>
+    </div>
+    <div class="tarjeta otra">
+      <h3><a href="https://github.com/with-pebbly/aseprite-ai-artist/pull/13">Contribución a aseprite-ai-artist</a><span
+          class="etiqueta">TypeScript</span><span class="etiqueta">MCP</span></h3>
+      <p class="detalle">Corrección en el servidor MCP con el que los agentes de código dibujan pixel art en Aseprite: leer
+        un sprite ya no devuelve la cuadrícula por duplicado, lo que reduce el gasto de tokens.</p>
+    </div>
+
     <h2>Proyectos</h2>
     <ul class="proyectos">
+      <li class="tarjeta con-captura">
+        <img src="recursos/proyectos/mapa-del-tec.webp" alt="Plano interactivo del campus con edificios y buscador"
+          width="960" height="540" loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://mapa-del-tec.vercel.app/">Mapa del Tec</a></h3>
+          <p>Mapa interactivo del Instituto Tecnológico de Morelia, con buscador de edificios, aulas y
+            departamentos. Código privado.</p>
+          <p class="etiquetas"><span class="etiqueta">JavaScript</span><span class="etiqueta">Bootstrap</span><span
+              class="etiqueta">jQuery</span></p>
+        </div>
+      </li>
+      <li class="tarjeta con-captura">
+        <img src="recursos/proyectos/culturapp.webp"
+          alt="Tres pantallas de CulturApp: mapa de eventos, filtros y gestión de eventos" width="960" height="540"
+          loading="lazy">
+        <div class="cuerpo">
+          <h3>CulturApp</h3>
+          <p>App Android que reúne la oferta cultural de Morelia: mapa, filtros y gestión de eventos. Código privado.</p>
+          <p class="etiquetas"><span class="etiqueta">Kotlin</span><span class="etiqueta">Firebase</span></p>
+        </div>
+      </li>
+      <li class="tarjeta con-captura">
+        <img src="recursos/proyectos/editor-kanban.webp" alt="Tablero kanban con cuatro columnas de tareas" width="960"
+          height="540" loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://github.com/gamaerry/Editor-kanban">Editor-kanban</a></h3>
+          <p>Tableros kanban en servidor local, con las tareas ligadas a sus commits.</p>
+          <p class="etiquetas"><span class="etiqueta">JavaScript</span><span class="etiqueta">Node.js</span></p>
+        </div>
+      </li>
+      <li class="tarjeta con-captura">
+        <img src="recursos/proyectos/rgb.gif" alt="Selector de color con tres deslizadores: rojo, verde y azul"
+          class="animacion" width="901" height="383" loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://github.com/gamaerry/RGB">RGB</a></h3>
+          <p>Selector de color de escritorio; puede fijar los tres canales para aclarar u oscurecer un tono.</p>
+          <p class="etiquetas"><span class="etiqueta">Java</span><span class="etiqueta">JavaFX</span></p>
+        </div>
+      </li>
       <li class="tarjeta">
-        <h3><a href="https://github.com/gamaerry/audiotrans">audiotrans</a><span class="etiqueta">Python</span></h3>
+        <h3><a class="cubre" href="https://github.com/gamaerry/audiotrans">audiotrans</a></h3>
         <p>Traduce desde la terminal el micrófono, el audio del sistema o texto, en local y en tiempo real (Whisper +
           OPUS-MT en CPU).</p>
+        <p class="etiquetas"><span class="etiqueta">Python</span></p>
       </li>
       <li class="tarjeta">
-        <h3><a href="https://github.com/gamaerry/arena-narrator">arena-narrator</a><span class="etiqueta">Python</span>
-        </h3>
+        <h3><a class="cubre" href="https://github.com/gamaerry/arena-narrator">arena-narrator</a></h3>
         <p>Repeticiones narradas de partidas de ajedrez de Kaggle Game Arena, contadas a partir del razonamiento de cada
-          modelo jugada a jugada.</p>
+          modelo.</p>
+        <p class="etiquetas"><span class="etiqueta">Python</span></p>
       </li>
       <li class="tarjeta">
-        <h3><a href="https://atarantani.ddns.net/">atarantani</a><span class="etiqueta">JavaScript</span></h3>
-        <p><a href="https://github.com/gamaerry/atarantani">Código</a></p>
+        <h3><a class="cubre" href="https://github.com/gamaerry/Translate">Translate</a></h3>
+        <p>Traductor de escritorio, de cualquier idioma a español o inglés, con translate-shell como motor.</p>
+        <p class="etiquetas"><span class="etiqueta">Java</span><span class="etiqueta">JavaFX</span></p>
       </li>
       <li class="tarjeta">
-        <h3><a href="https://github.com/gamaerry/Editor-kanban">Editor-kanban</a><span
-            class="etiqueta">JavaScript</span></h3>
-        <p>Editor kanban para servidor local con el que visualizar y administrar tareas de ingeniería de software.</p>
+        <h3><a class="cubre" href="https://github.com/gamaerry/Jovenes-a-la-42-muestra-nacional-de-teatro">Agenda de la
+            42 Muestra Nacional de Teatro</a></h3>
+        <p>App Android con autenticación, base de datos en tiempo real y contenido multimedia en Firebase; MVVM e
+          inyección de dependencias con Hilt.</p>
+        <p class="etiquetas"><span class="etiqueta">Kotlin</span><span class="etiqueta">Firebase</span></p>
       </li>
-      <li class="tarjeta">
-        <h3><a href="https://github.com/gamaerry/Jovenes-a-la-42-muestra-nacional-de-teatro">Agenda de la 42 Muestra
-            Nacional de Teatro</a><span class="etiqueta">Kotlin</span></h3>
-        <p>App Android con Firebase (Realtime Database, Authentication, Cloud Storage), MVVM e inyección de dependencias
-          con Hilt.</p>
-      </li>
-      <li class="tarjeta">
-        <h3><a href="https://github.com/gamaerry/euler">euler</a><span class="etiqueta">Jupyter</span></h3>
-        <p>Soluciones de Project Euler.</p>
-      </li>
-      <li class="tarjeta">
-        <h3><a href="https://github.com/gamaerry/Proyectos-de-Amaro">Proyectos-de-Amaro</a><span
-            class="etiqueta">C++</span></h3>
-        <p>Proyectos de la materia Estructura de datos con C/C++.</p>
+      <li class="tarjeta ancha">
+        <h3><a class="cubre" href="https://www.fismat.umich.mx/~lg/">Querido lector: página de podcast</a></h3>
+        <p>Página web personalizable para un podcast, con reproductor y lista de episodios que se llenan desde datos CSV
+          usando solo JavaScript.</p>
+        <p class="etiquetas"><span class="etiqueta">JavaScript</span><span class="etiqueta">HTML</span></p>
       </li>
     </ul>
+
+    <h2>Formación</h2>
+    <dl class="datos">
+      <dt>Ingeniería en Sistemas Computacionales</dt>
+      <dd>Instituto Tecnológico de Morelia</dd>
+      <dt>CCNAv7: Introduction to Networks</dt>
+      <dd>Cisco Networking Academy</dd>
+    </dl>
+
+    <h2>Tecnologías</h2>
+    <dl class="datos">
+      <dt>Lenguajes</dt>
+      <dd>Kotlin, Java, JavaScript, TypeScript, Python, C, C++, PHP, SQL, Haskell, Prolog, GDScript, Bash, HTML, CSS,
+        Typst, Markdown</dd>
+      <dt>Frameworks y motores</dt>
+      <dd>Jetpack Compose, JavaFX, Bootstrap, jQuery, Godot 4</dd>
+      <dt>Plataformas y sistemas</dt>
+      <dd>Android, Firebase, Node.js, Linux (RHEL), Windows Server</dd>
+      <dt>Bases de datos</dt>
+      <dd>Microsoft SQL Server, Cloud Firestore</dd>
+      <dt>Virtualización y contenedores</dt>
+      <dd>libvirt, Podman</dd>
+      <dt>Herramientas</dt>
+      <dd>Git, Android Studio, Claude Code, Codex, Antigravity CLI</dd>
+    </dl>
 
     <footer>© 2026 gamaerry</footer>
 

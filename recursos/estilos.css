@@ -107,15 +107,37 @@ a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457
 }
 .boton:hover { opacity: .9; }
 
+.presentacion { margin: 12px 0; max-width: 56ch; }
+.tarjeta.otra { margin-top: 16px; }
+.detalle { margin: 0; color: var(--texto-suave); font-size: .95rem; }
+
 .proyectos {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-.proyectos li { padding: 16px 20px; }
+.proyectos li { position: relative; padding: 16px 20px; }
+.proyectos li.ancha { grid-column: 1 / -1; }
 .proyectos p { margin: 0; color: var(--texto-suave); font-size: .95rem; }
+
+/* tarjeta con captura arriba; si tiene .cubre, toda la tarjeta es el enlace */
+.con-captura { position: relative; overflow: hidden; }
+.tarjeta.con-captura { padding: 0; }
+.con-captura > img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--borde); }
+.con-captura .cuerpo { padding: 16px 20px; }
+.con-captura > img.animacion { aspect-ratio: 16 / 9; object-fit: contain; background: #2f3136; }
+.producto { margin-top: 16px; display: flex; align-items: center; }
+/* el cartel queda encima de .cubre: abre la imagen completa, no el sitio */
+.cartel { position: relative; z-index: 1; flex: 0 0 44%; align-self: stretch; border-right: 1px solid var(--borde); }
+.cartel img { display: block; width: 100%; height: auto; }
+.producto .cuerpo { padding: 20px; }
+.producto p { margin: 4px 0 12px; }
+.producto p:last-child { margin-bottom: 0; }
+.tarjeta:has(.cubre):hover, .tarjeta:has(.cubre):focus-within { border-color: var(--acento); }
+
 .etiqueta {
   display: inline-block;
   font-size: .75rem;
@@ -126,6 +148,13 @@ a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457
   margin-left: 6px;
   vertical-align: middle;
 }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.proyectos .etiquetas { margin-top: 10px; }
+.etiquetas .etiqueta { margin-left: 0; }
+
+.datos { margin: 0; }
+.datos dt { font-weight: 600; }
+.datos dd { margin: 0 0 12px; color: var(--texto-suave); }
 
 .politica h2 { font-size: 1.1rem; margin-top: 28px; }
 .politica ul { padding-left: 20px; }
@@ -140,6 +169,9 @@ footer {
 }
 
 @media (max-width: 520px) {
+  .proyectos { grid-template-columns: minmax(0, 1fr); }
+  .producto { flex-direction: column; align-items: stretch; }
+  .cartel { border-right: 0; border-bottom: 1px solid var(--borde); }
   .destacado { flex-direction: column; align-items: flex-start; }
   h1 { font-size: 1.6rem; }
   h1.pixel { font-size: 2.1rem; }

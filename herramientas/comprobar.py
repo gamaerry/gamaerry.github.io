@@ -30,7 +30,7 @@ class Pagina(HTMLParser):
         self.enlaces += re.findall(r"url\(([^)]+)\)", a.get("style") or "")
 
 
-paginas = {p.resolve(): Pagina(p) for p in [RAIZ / "index.html", *RAIZ.glob("rompecocos/**/*.html")]}
+paginas = {p.resolve(): Pagina(p) for p in [RAIZ / "index.html", RAIZ / "en/index.html", *RAIZ.glob("rompecocos/**/*.html")]}
 fallos = []
 for ruta, pagina in paginas.items():
     for enlace in pagina.enlaces:

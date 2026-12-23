@@ -225,6 +225,7 @@ def main():
             encabezado = "Wiki" if pagina == "index" else titulo
             marco = {**valores, **wiki["t"], "secciones_wiki": enlaces, "titulo_pagina": encabezado,
                      "inicio_juego": "../", "ancla": "#en" if idioma == "en" else "",
+                     "portafolio": CARPETAS[idioma],
                      "cuerpo_pagina": plantilla(f"textos/{idioma}/wiki/{pagina}.html").substitute(valores).rstrip()}
             escribir(relativa, idioma, titulo if pagina == "index" else wiki["t"]["titulo"].format(pagina=titulo), descripcion,
                      plantilla("plantillas/wiki.html").substitute(marco), (), ("diagramas.css",))

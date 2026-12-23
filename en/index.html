@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gamaerry</title>
+  <meta name="description" content="Portfolio of Luis Gerardo Lopez Hernandez (gamaerry): web and mobile apps, games and a contribution to the Linux kernel.">
+  <link rel="canonical" href="https://gamaerry.dev/en/">
+  <link rel="alternate" hreflang="es" href="https://gamaerry.dev/">
+  <link rel="alternate" hreflang="en" href="https://gamaerry.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gamaerry.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://gamaerry.dev/en/">
+  <meta property="og:title" content="Luis Gerardo Lopez Hernandez (gamaerry)">
+  <meta property="og:description" content="Indie developer. Web and mobile apps.">
+  <meta property="og:image" content="https://gamaerry.dev/recursos/proyectos/portada-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../rompecocos/icono.png">
+  <link rel="stylesheet" href="../recursos/estilos.css">
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <a class="cambio-idioma" href="../" hreflang="es" lang="es">Español</a>
+      <h1>Luis Gerardo Lopez Hernandez <span class="subtitulo">(gamaerry)</span></h1>
+      <p class="presentacion">Computer systems engineer and indie developer. I build web and mobile apps. I care
+        about good software architecture.</p>
+      <p class="enlaces">
+        <a href="https://github.com/gamaerry">GitHub</a>
+        <a href="mailto:gamaerry@gmail.com">gamaerry@gmail.com</a>
+      </p>
+    </header>
+
+    <h2>Featured</h2>
+    <div class="tarjeta destacado">
+      <img src="../rompecocos/web/img/trofeo.png" alt="" width="75" height="93">
+      <div>
+        <h3><a class="cubre" href="../rompecocos/en/"><img class="letras" src="../rompecocos/web/img/letras.png"
+              alt="Rompecocos" width="172" height="40"></a></h3>
+        <p>Sliding tile puzzle with many solutions: 79 medals, boards from 2×2 to 5×5 plus Color sprint, time attack,
+          multiplayer for up to 6 and customizable boards. Made with Godot 4.</p>
+        <p><a class="boton-play"
+            href="https://play.google.com/store/apps/details?id=gamaerry.ochofichas&amp;hl=en">Get it on Google Play</a></p>
+      </div>
+    </div>
+
+    <div class="tarjeta con-captura producto">
+      <a class="cartel" href="../recursos/proyectos/atarantani-cartel.webp" title="View the full poster"><img
+          src="../recursos/proyectos/atarantani.webp"
+          alt="Atarantani poster for the 21st State Congress of Science, Technology and Innovation" width="760"
+          height="929"></a>
+      <div class="cuerpo">
+        <h3><a class="cubre" href="https://atarantani-mx.web.app/">Atarantani</a></h3>
+        <p>Catalog of paintings and crafts from Michoacán, Mexico: buyers find a piece and write directly to whoever made
+          it, with no commission. Website and native Android app. Accepted as a poster at the 21st CECTI, the state
+          science and technology congress. Private code.</p>
+        <p class="etiquetas"><span class="etiqueta">Firebase</span><span class="etiqueta">JavaScript</span><span
+            class="etiqueta">Kotlin</span><span class="etiqueta">Jetpack Compose</span></p>
+        <p><a class="boton-play" href="https://play.google.com/store/apps/details?id=mx.atarantani&amp;hl=en">Get it on
+            Google Play</a></p>
+      </div>
+    </div>
+
+    <h2>Open source</h2>
+    <div class="tarjeta">
+      <h3><a href="https://git.kernel.org/torvalds/c/d933955c456e0573b40eae4f72a3af37ab1c15c3">Linux kernel contribution</a><span
+          class="etiqueta">C</span><span class="etiqueta">ALSA</span></h3>
+      <p class="detalle">Fix for the internal speakers of the Acer Aspire AL16-31P, silent because the BIOS declares the pin
+        they use as disconnected. Included in Linux 7.4 and in the 7.3.y stable branch.</p>
+    </div>
+    <div class="tarjeta otra">
+      <h3><a href="https://github.com/with-pebbly/aseprite-ai-artist/pull/13">Contribution to aseprite-ai-artist</a><span
+          class="etiqueta">TypeScript</span><span class="etiqueta">MCP</span></h3>
+      <p class="detalle">Fix in the MCP server that coding agents use to draw pixel art in Aseprite: reading a sprite no
+        longer returns the grid twice, which reduces token usage.</p>
+    </div>
+
+    <h2>Projects</h2>
+    <ul class="proyectos">
+      <li class="tarjeta con-captura">
+        <img src="../recursos/proyectos/mapa-del-tec.webp" alt="Interactive campus map with buildings and a search box"
+          width="960" height="540" loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://mapa-del-tec.vercel.app/">Mapa del Tec</a></h3>
+          <p>Interactive map of the Instituto Tecnológico de Morelia, with search for buildings, classrooms and
+            departments. Private code.</p>
+          <p class="etiquetas"><span class="etiqueta">JavaScript</span><span class="etiqueta">Bootstrap</span><span
+              class="etiqueta">jQuery</span></p>
+        </div>
+      </li>
+      <li class="tarjeta con-captura">
+        <img src="../recursos/proyectos/culturapp.webp"
+          alt="Three CulturApp screens: event map, filters and event management" width="960" height="540"
+          loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://github.com/gamaerry/CulturApp">CulturApp</a></h3>
+          <p>Android app that brings together cultural events in Morelia: map, filters and event management.</p>
+          <p class="etiquetas"><span class="etiqueta">Kotlin</span><span class="etiqueta">Firebase</span></p>
+        </div>
+      </li>
+      <li class="tarjeta con-captura">
+        <img src="../recursos/proyectos/editor-kanban.webp" alt="Kanban board with four columns of tasks" width="960"
+          height="540" loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://github.com/gamaerry/Editor-kanban">Editor-kanban</a></h3>
+          <p>Kanban boards on a local server, with tasks linked to their commits.</p>
+          <p class="etiquetas"><span class="etiqueta">JavaScript</span><span class="etiqueta">Node.js</span></p>
+        </div>
+      </li>
+      <li class="tarjeta con-captura">
+        <img src="../recursos/proyectos/rgb.gif" alt="Color picker with three sliders: red, green and blue"
+          class="animacion" width="901" height="383" loading="lazy">
+        <div class="cuerpo">
+          <h3><a class="cubre" href="https://github.com/gamaerry/RGB">RGB</a></h3>
+          <p>Desktop color picker; it can lock the three channels together to lighten or darken a shade.</p>
+          <p class="etiquetas"><span class="etiqueta">Java</span><span class="etiqueta">JavaFX</span></p>
+        </div>
+      </li>
+      <li class="tarjeta">
+        <h3><a class="cubre" href="https://github.com/gamaerry/audiotrans">audiotrans</a></h3>
+        <p>Translates the microphone, system audio or text from the terminal, locally and in real time (Whisper + OPUS-MT
+          on CPU).</p>
+        <p class="etiquetas"><span class="etiqueta">Python</span></p>
+      </li>
+      <li class="tarjeta">
+        <h3><a class="cubre" href="https://github.com/gamaerry/arena-narrator">arena-narrator</a></h3>
+        <p>Narrated replays of Kaggle Game Arena chess games, told from each model's own reasoning.</p>
+        <p class="etiquetas"><span class="etiqueta">Python</span></p>
+      </li>
+      <li class="tarjeta">
+        <h3><a class="cubre" href="https://github.com/gamaerry/Translate">Translate</a></h3>
+        <p>Desktop translator, from any language into Spanish or English, powered by translate-shell.</p>
+        <p class="etiquetas"><span class="etiqueta">Java</span><span class="etiqueta">JavaFX</span></p>
+      </li>
+      <li class="tarjeta">
+        <h3><a class="cubre" href="https://github.com/gamaerry/gno">GNO</a></h3>
+        <p>GNO is Not Office: document editor for Android with rich text, images, drawing and math expressions evaluated
+          right in the text.</p>
+        <p class="etiquetas"><span class="etiqueta">Kotlin</span><span class="etiqueta">Jetpack Compose</span><span
+            class="etiqueta">PostgreSQL</span></p>
+      </li>
+      <li class="tarjeta ancha">
+        <h3><a class="cubre" href="https://github.com/gamaerry/Jovenes-a-la-42-muestra-nacional-de-teatro">Schedule for the
+            42nd Muestra Nacional de Teatro</a></h3>
+        <p>Android app for Mexico's national theater showcase, with authentication, a real-time database and multimedia
+          content on Firebase; MVVM and dependency injection with Hilt.</p>
+        <p class="etiquetas"><span class="etiqueta">Kotlin</span><span class="etiqueta">Firebase</span></p>
+      </li>
+      <li class="tarjeta ancha">
+        <h3><a class="cubre" href="https://www.fismat.umich.mx/~lg/">Querido lector: podcast website</a></h3>
+        <p>Customizable website for a podcast, with a player and an episode list filled from CSV data using only
+          JavaScript.</p>
+        <p class="etiquetas"><span class="etiqueta">JavaScript</span><span class="etiqueta">HTML</span></p>
+      </li>
+    </ul>
+
+    <h2>Education</h2>
+    <dl class="datos">
+      <dt>B.Eng. in Computer Systems Engineering</dt>
+      <dd>Instituto Tecnológico de Morelia</dd>
+      <dt>CCNAv7: Introduction to Networks</dt>
+      <dd>Cisco Networking Academy</dd>
+    </dl>
+
+    <h2>Technologies</h2>
+    <dl class="datos">
+      <dt>Languages</dt>
+      <dd>Kotlin, Java, JavaScript, TypeScript, Python, C, C++, PHP, SQL, Haskell, Prolog, GDScript, Bash, HTML, CSS,
+        Typst, Markdown</dd>
+      <dt>Frameworks</dt>
+      <dd>Jetpack Compose, JavaFX, Bootstrap, jQuery</dd>
+      <dt>Platforms and systems</dt>
+      <dd>Android, Firebase, Node.js, Linux (RHEL), Windows Server, Cisco IOS</dd>
+      <dt>Databases</dt>
+      <dd>Microsoft SQL Server, MySQL, Cloud Firestore</dd>
+      <dt>Virtualization and containers</dt>
+      <dd>libvirt, Podman</dd>
+      <dt>Tools</dt>
+      <dd>Git, Android Studio, Godot 4, Claude Code, Codex, Antigravity CLI</dd>
+    </dl>
+
+    <footer>© 2026 gamaerry</footer>
+
+  </main>
+</body>
+
+</html>

@@ -17,7 +17,7 @@
       credit: ["Partida y razonamientos: Kaggle Game Arena, ", ["«Chess Gameplay»", "https://www.kaggle.com/datasets/kaggle/chess-text-gameplay"], ", ",
         ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], ". Narración añadida por Checkmind AI."],
       apart: "Sin afiliación con Kaggle ni con los creadores de los modelos.",
-      ai: "Guion y voces generados con IA", marks: "«»",
+      ai: "Guion y voces generados con IA", marks: "«»", by: "de",
       noScenes: "Todavía no hay partidas para escuchar.",
       noData: "No se pudo cargar la partida. Recarga la página para intentarlo de nuevo.",
       noAudio: "No se pudo cargar el audio. Recarga la página para intentarlo de nuevo.",
@@ -35,12 +35,15 @@
       credit: ["Game and reasoning: Kaggle Game Arena, ", ["“Chess Gameplay”", "https://www.kaggle.com/datasets/kaggle/chess-text-gameplay"], ", ",
         ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], ". Commentary added by Checkmind AI."],
       apart: "Not affiliated with Kaggle or the makers of the models.",
-      ai: "Script and voices generated with AI", marks: "“”",
+      ai: "Script and voices generated with AI", marks: "“”", by: "by",
       noScenes: "There are no games to listen to yet.",
       noData: "The game could not be loaded. Reload the page to try again.",
       noAudio: "The audio could not be loaded. Reload the page to try again.",
     },
   };
+  // Who makes each model: many listeners know ChatGPT but not "o3"
+  const MAKERS = [[/^Claude/, "Anthropic"], [/^(o\d|GPT)/i, "OpenAI (ChatGPT)"], [/^(Gemini|Gemma)/, "Google"],
+    [/^Grok/, "xAI"], [/^DeepSeek/i, "DeepSeek"], [/^Qwen/i, "Alibaba"], [/^Kimi/i, "Moonshot AI"]];
   const EARLY = 0.08;   // captions appear a touch before the sound, never after it
   const LINGER = 0.7;   // a reaction stays readable this long after it ends
   const $ = (id) => document.getElementById(id);
@@ -144,6 +147,8 @@
       box.classList.toggle("corre", running);
       box.querySelector(".bot").className = "bot " + side;
       box.querySelector("b").textContent = S[side];
+      const maker = MAKERS.find(([name]) => name.test(S[side]));
+      box.querySelector(".casa").textContent = maker ? `${t.by} ${maker[1]}` : "";
       box.querySelector(".jugada").textContent = played ? figure(mv) : "";
       box.querySelector("time").textContent = clock;
       box.querySelector("time").title = t.took;

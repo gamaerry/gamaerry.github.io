@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkmind AI: partidas entre IA, narradas</title>
+  <meta name="description" content="Una partida de ajedrez entre dos modelos de IA, narrada por dos comentaristas que leen lo que cada modelo escribió de su jugada.">
+  <link rel="canonical" href="https://gamaerry.dev/checkmind/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://gamaerry.dev/checkmind/">
+  <meta property="og:title" content="Checkmind AI">
+  <meta property="og:description" content="Una partida de ajedrez entre dos modelos de IA, narrada por dos comentaristas que leen lo que cada modelo escribió de su jugada.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="icono.svg">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Checkmind AI</h1>
+    <p id="aire" class="aire" role="status"></p>
+    <label class="selector" id="selector" hidden>
+      <span class="oculto" id="selector-rotulo"></span>
+      <select id="escenas"></select>
+    </label>
+    <p id="titulo" class="titulo"></p>
+    <button type="button" class="redondo" id="cambio-modo" data-dia="Cambiar a modo día" data-noche="Cambiar a modo noche" hidden>
+      <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+  </header>
+
+  <noscript><p class="aviso">Esta página necesita JavaScript para mover el tablero y sincronizar el audio.</p></noscript>
+  <p id="aviso" class="aviso" role="alert" hidden></p>
+
+  <main id="emision" hidden>
+    <section class="mesa">
+      <div class="jugador" id="arriba"><span class="bot"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="antena" d="M16 9V4"/><circle class="luz" cx="16" cy="3.5" r="2.5"/><rect class="cara" x="4" y="9" width="24" height="18" rx="5"/><path class="oreja" d="M2 15v6M30 15v6"/><circle class="ojo" cx="11.5" cy="17" r="2.5"/><circle class="ojo" cx="20.5" cy="17" r="2.5"/><path class="boca" d="M12 23h8"/></svg></span><b></b><span class="jugada"></span><q class="dice" hidden></q><time></time></div>
+      <div id="tablero" class="tablero" role="img"></div>
+      <div class="jugador" id="abajo"><span class="bot"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="antena" d="M16 9V4"/><circle class="luz" cx="16" cy="3.5" r="2.5"/><rect class="cara" x="4" y="9" width="24" height="18" rx="5"/><path class="oreja" d="M2 15v6M30 15v6"/><circle class="ojo" cx="11.5" cy="17" r="2.5"/><circle class="ojo" cx="20.5" cy="17" r="2.5"/><path class="boca" d="M12 23h8"/></svg></span><b></b><span class="jugada"></span><q class="dice" hidden></q><time></time></div>
+    </section>
+
+    <section class="cabina" id="cabina">
+      <div id="voces" class="voces"></div>
+      <button type="button" id="empezar" class="empezar"></button>
+    </section>
+
+    <section class="explicacion" id="explicacion">
+      <h2 id="explicacion-titulo"></h2>
+      <p id="explicacion-nota" class="nota"></p>
+      <div id="explicacion-texto" class="cita" lang="en" tabindex="0"></div>
+    </section>
+  </main>
+
+  <footer id="creditos" class="creditos" hidden></footer>
+
+  <section class="mandos" id="mandos" hidden>
+    <div class="botones">
+      <button type="button" id="anterior" class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L8 12zM6 5v14"/></svg></button>
+      <button type="button" id="tocar" class="redondo principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 4.5v15l12-7.5z"/><path class="s" d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" id="siguiente" class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM18 5v14"/></svg></button>
+      <button type="button" id="girar" class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button>
+    </div>
+    <div class="cinta" id="cinta">
+      <div class="marcas" id="marcas"></div>
+      <svg id="onda" class="onda" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input type="range" id="barra" min="0" step="0.01" value="0">
+    </div>
+    <div class="extras">
+      <span class="tiempo" id="tiempo"></span>
+      <select id="velocidad">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+    </div>
+    <p id="ia" class="ia"></p>
+  </section>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

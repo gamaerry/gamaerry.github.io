@@ -20,6 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../rompecocos/icono.png">
+  <script src="../res/tema.js"></script>
   <link rel="stylesheet" href="../res/estilos.css">
 </head>
 
@@ -27,7 +28,13 @@
   <main>
 
     <header>
-      <a class="cambio-idioma" href="../" hreflang="es" lang="es">Español</a>
+      <div class="pastillas">
+        <a class="pastilla" href="../" hreflang="es" lang="es">Español</a>
+        <button type="button" class="pastilla" id="cambio-modo" data-dia="Switch to day mode" data-noche="Switch to night mode" hidden>
+          <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </div>
       <h1>Luis Gerardo Lopez Hernandez <span class="subtitulo">(gamaerry)</span></h1>
       <p class="presentacion">Computer systems engineer and indie developer. I build web and mobile apps. I care
         about good software architecture.</p>
@@ -147,7 +154,7 @@
             class="etiqueta">PostgreSQL</span></p>
       </li>
       <li class="tarjeta ancha">
-        <h3><a class="cubre" href="https://github.com/gamaerry/Jovenes-a-la-42-muestra-nacional-de-teatro">Schedule for the
+        <h3><a class="cubre" href="https://github.com/gamaerry/Jovenes-a-la-42-muestra-nacional-de-teatro">Contact directory and schedule for the
             42nd Muestra Nacional de Teatro</a></h3>
         <p>Android app for Mexico's national theater showcase, with authentication, a real-time database and multimedia
           content on Firebase; MVVM and dependency injection with Hilt.</p>

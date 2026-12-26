@@ -97,7 +97,10 @@ html[data-modo="noche"] .idioma.a-es { background-image: url("img/idioma_es_noch
   flex: none; width: 48px; height: 48px; padding: 0; border: 0; cursor: pointer;
   background: url("img/dianoche_normal.png") center / 48px 48px no-repeat; image-rendering: pixelated;
 }
-.boton-dia:hover { background-image: url("img/dianoche_hover.png"); }
+/* solo con raton: en tactil el :hover se queda pegado despues de tocar */
+@media (hover: hover) and (pointer: fine) {
+  .boton-dia:hover { background-image: url("img/dianoche_hover.png"); }
+}
 .boton-dia:active { background-image: url("img/dianoche_pressed.png"); }
 .boton-dia:focus-visible { filter: brightness(1.2); }
 .boton-dia.grande { width: 96px; height: 96px; background-size: 96px 96px; }

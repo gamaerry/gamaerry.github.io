@@ -16,8 +16,10 @@
   color-scheme: light;
 }
 
+/* sin eleccion guardada manda el sistema; res/tema.js pone data-modo.
+   Los dos bloques de noche llevan los mismos colores */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-modo]) {
     --fondo: #1c1816;
     --superficie: #25201d;
     --texto: #eee6de;
@@ -27,6 +29,17 @@
     --acento-suave: #3a2a22;
     color-scheme: dark;
   }
+}
+
+:root[data-modo="noche"] {
+  --fondo: #1c1816;
+  --superficie: #25201d;
+  --texto: #eee6de;
+  --texto-suave: #b3a79d;
+  --borde: #3a322d;
+  --acento: #e0a17f;
+  --acento-suave: #3a2a22;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -98,12 +111,22 @@ a.boton-play:hover { filter: brightness(1.1); }
 a.boton-play:active { transform: translateY(2px); box-shadow: inset 0 3px 0 #457a1f; }
 @media (max-width: 420px) { a.boton-play { font-size: 1.05rem; padding: 8px 12px; } }
 
-/* cambio de idioma: pastilla arriba a la derecha, en su propia linea */
-.cambio-idioma {
-  display: block; width: fit-content; margin: -24px 0 16px auto; padding: 4px 14px; font-size: .9rem;
-  text-decoration: none; background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px;
+/* modo dia/noche e idioma: pastillas arriba a la derecha, en su propia linea */
+.pastillas { display: flex; justify-content: flex-end; gap: 8px; margin: -24px 0 16px; }
+.pastilla {
+  display: flex; align-items: center; padding: 4px 14px; font: inherit; font-size: .9rem; color: var(--acento);
+  text-decoration: none; background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; cursor: pointer;
 }
-.cambio-idioma:hover, .cambio-idioma:focus-visible { border-color: var(--acento); }
+.pastilla[hidden] { display: none; }
+.pastilla:focus-visible { border-color: var(--acento); }
+/* solo con raton: en tactil el :hover se queda pegado despues de tocar */
+@media (hover: hover) and (pointer: fine) { .pastilla:hover { border-color: var(--acento); } }
+/* el icono es el modo al que se cambia */
+.pastilla svg {
+  display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.pastilla[data-destino="noche"] .luna, .pastilla[data-destino="dia"] .sol { display: block; }
 
 .enlaces { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 

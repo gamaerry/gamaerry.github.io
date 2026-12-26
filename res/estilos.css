@@ -64,6 +64,7 @@ h3.pixel { font-size: 1.6rem; line-height: 1.1; margin-bottom: 4px; }
 .migas a { text-decoration: none; }
 
 .tarjeta {
+  position: relative;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: 12px;

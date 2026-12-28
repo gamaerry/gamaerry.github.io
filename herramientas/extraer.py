@@ -185,6 +185,9 @@ def main():
         for m in medallas[clave]:
             negra, notas = textos[m["indice"]].split("|")
             m["segundos"] = round(sum(float(n.split(":")[-1]) for n in notas.split()) * float(negra), 1)
+    for clave, textos in constante("scripts/melodias.gd", "OBRAS").items(): # «Título — Autor», en su idioma y escritura
+        for m in medallas[clave]:
+            m["obra"], m["autor"] = textos[m["indice"]].split(" — ")
 
     tapices = constante(pers, "TAPICES")
     assert len(tapices) == 33, "tapices"

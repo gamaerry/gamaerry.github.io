@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera las páginas de rompecocos/ a partir de datos.json, plantillas/ y textos/<idioma>/.
 No necesita el repo del juego. La salida se commitea: GitHub Pages la sirve tal cual."""
-import json, os
+import json, os, re
 from html import escape
 from pathlib import Path
 from string import Template
@@ -132,13 +132,20 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
     filas = "".join(
         f'<tr><th>{nombre_tablero(k)}</th><td>{t["segundos"].format(n=int(v))} {t["porArreglo" if k == "6" else "porMedalla"]}</td></tr>'
         for k, v in datos["tiempo_contrarreloj"].items())
-    obras = textos["melodias"] # tablero-índice: [obra, autor u origen]
-    assert len(obras) == 62 == sum(map(len, medallas.values())) and all(len(o) == 2 and all(o) for o in obras.values()), "melodias.json"
+    origenes = textos["melodias"] # tablero-índice: origen de las que no tienen autor («Trad.»); lo demás sale del juego
+    sin_autor = {f'{k}-{m["indice"]}' for k, lista in medallas.items() for m in lista if m["autor"] == "Trad."}
+    assert sum(map(len, medallas.values())) == 62 and set(origenes) == sin_autor and all(origenes.values()), "melodias.json"
+
+    def titulo(obra): # el idioma, para que el navegador elija las formas japonesas o chinas de los ideogramas
+        cjk = "ja" if re.search("[\u3040-\u30ff]", obra) else "zh-Hans" if re.search("[\u4e00-\u9fff]", obra) else ""
+        return f'<span lang="{cjk}">{obra}</span>' if cjk else escape(obra, quote=False)
+
     melodias = []
     for clave, lista in medallas.items():
         cuerpo = "".join(
-            f'<tr><td>{nombre(m)}<small>{modo(m["dia"])}</small></td><td>{obras[f"{clave}-{m["indice"]}"][0]}'
-            f'<small>{obras[f"{clave}-{m["indice"]}"][1]}</small></td><td>{int(round(m["segundos"])) // 60}:{int(round(m["segundos"])) % 60:02d}</td></tr>'
+            f'<tr><td>{nombre(m)}<small>{modo(m["dia"])}</small></td><td>{titulo(m["obra"])}'
+            f'<small>{escape(origenes.get(f"{clave}-{m["indice"]}", m["autor"]), quote=False)}</small></td>'
+            f'<td>{int(round(m["segundos"])) // 60}:{int(round(m["segundos"])) % 60:02d}</td></tr>'
             for m in lista) # el orden del índice es el del panel de medallas
         melodias.append(f'<h3>{t["tablero"].format(n=clave)}</h3>\n<table class="melodias"><thead><tr>'
                         + "".join(f"<th>{c}</th>" for c in t["melodias"]) + f"</tr></thead><tbody>{cuerpo}</tbody></table>")

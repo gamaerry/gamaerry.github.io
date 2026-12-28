@@ -132,9 +132,20 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
     filas = "".join(
         f'<tr><th>{nombre_tablero(k)}</th><td>{t["segundos"].format(n=int(v))} {t["porArreglo" if k == "6" else "porMedalla"]}</td></tr>'
         for k, v in datos["tiempo_contrarreloj"].items())
+    obras = textos["melodias"] # tablero-índice: [obra, autor u origen]
+    assert len(obras) == 62 == sum(map(len, medallas.values())) and all(len(o) == 2 and all(o) for o in obras.values()), "melodias.json"
+    melodias = []
+    for clave, lista in medallas.items():
+        cuerpo = "".join(
+            f'<tr><td>{nombre(m)}<small>{modo(m["dia"])}</small></td><td>{obras[f"{clave}-{m["indice"]}"][0]}'
+            f'<small>{obras[f"{clave}-{m["indice"]}"][1]}</small></td><td>{int(round(m["segundos"])) // 60}:{int(round(m["segundos"])) % 60:02d}</td></tr>'
+            for m in lista) # el orden del índice es el del panel de medallas
+        melodias.append(f'<h3>{t["tablero"].format(n=clave)}</h3>\n<table class="melodias"><thead><tr>'
+                        + "".join(f"<th>{c}</th>" for c in t["melodias"]) + f"</tr></thead><tbody>{cuerpo}</tbody></table>")
     indice = "".join(f'<li><a class="tarjeta" href="{p}.html"><strong>{textos["paginas"][p][0]}</strong>'
                      f'<span>{textos["paginas"][p][2]}</span></a></li>' for p in PAGINAS_WIKI[1:])
     return {"indice": f'<ul class="indice">{indice}</ul>', "medallas": "\n".join(secciones), "medallas_color": lista_color,
+            "melodias": "\n".join(melodias),
             "rebelde": f'<div class="rejilla-medallas">{rebelde}</div>',
             "materiales": f'<div class="rejilla-medallas">{materiales}</div>',
             "tapices": f'<div class="rejilla-tapices">{"".join(tapices)}</div>',
@@ -180,6 +191,7 @@ def main():
     for idioma in IDIOMAS:
         tablero = leer_json(f"textos/{idioma}/tablero.json")
         wiki = leer_json(f"textos/{idioma}/wiki.json")
+        wiki["melodias"] = leer_json(f"textos/{idioma}/melodias.json")
         nombre = lambda m: m["nombre"][idioma]
         ui = {k: v for k, v in tablero.items() if k != "materiales"}
         datos_js = {

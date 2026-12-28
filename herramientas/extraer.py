@@ -181,6 +181,11 @@ def main():
             juego = [(int(x["medalla"]), [int(f) for f in x["patron"]], x["dia"]) for x in volcado[str(d)][r]]
             assert mio == juego, f"no coincide con el juego: {d}x{d}, giro {r} (¿falta correr volcar.sh?)"
 
+    for clave, textos in constante("scripts/melodias.gd", "REPRODUCTOR").items(): # «segundos por negra|notas»
+        for m in medallas[clave]:
+            negra, notas = textos[m["indice"]].split("|")
+            m["segundos"] = round(sum(float(n.split(":")[-1]) for n in notas.split()) * float(negra), 1)
+
     tapices = constante(pers, "TAPICES")
     assert len(tapices) == 33, "tapices"
     cambios_tono = ((r"Materiales\.CLASICO", "0"), (r"Materiales\.BRONCE", "1"), (r"Materiales\.PLATA", "2"),

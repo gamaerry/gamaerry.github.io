@@ -18,7 +18,7 @@
     "trucos": [
       "Tricks and secrets",
       "Tricks",
-      "Rebel and developer mode. Contains spoilers."
+      "Rebel, the medal melodies and developer mode. Contains spoilers."
     ],
     "color-sprint": [
       "Color sprint",
@@ -84,6 +84,7 @@
     "secreto": "Secret",
     "pasos": "Progresses in {n} steps",
     "multijugador": "Multiplayer",
+    "melodias": ["Medal", "Melody", "Length"],
     "claveColor": "Color sprint",
     "segundos": "{n} s",
     "porMedalla": "per medal",

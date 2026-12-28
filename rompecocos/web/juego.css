@@ -219,6 +219,11 @@ summary { cursor: pointer; font-family: "Pixelify Sans", system-ui, sans-serif; 
 .wiki h2 { margin-top: 32px; scroll-margin-top: 96px; }
 .wiki table { width: 100%; border-collapse: collapse; margin: 12px 0; }
 .wiki th, .wiki td { border: 2px solid rgb(143 86 59 / .6); padding: 6px 8px; text-align: left; vertical-align: top; }
+/* las melodías de las medallas: la medalla y la obra, cada una con su dato debajo */
+.wiki table.melodias { table-layout: fixed; }
+.melodias th:first-child { width: 40%; }
+.melodias th:last-child { width: 5.6em; }
+.melodias small { display: block; opacity: .8; }
 /* fichas-boton de los ajustes (32 x 32, al doble) */
 .wiki table.ajustes td { vertical-align: middle; }
 .wiki .ajuste { display: inline-block; width: 64px; height: 64px; margin-right: 10px; vertical-align: middle;

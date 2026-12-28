@@ -86,6 +86,8 @@
     "multijugador": "Multiplayer",
     "melodias": ["Medal", "Melody", "Length"],
     "claveColor": "Color sprint",
+    "contrarreloj": "Time attack",
+    "placa": "Plaque",
     "segundos": "{n} s",
     "porMedalla": "per medal",
     "porArreglo": "per pattern"

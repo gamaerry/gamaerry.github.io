@@ -133,22 +133,28 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
         f'<tr><th>{nombre_tablero(k)}</th><td>{t["segundos"].format(n=int(v))} {t["porArreglo" if k == "6" else "porMedalla"]}</td></tr>'
         for k, v in datos["tiempo_contrarreloj"].items())
     origenes = textos["melodias"] # tablero-índice: origen de las que no tienen autor («Trad.»); lo demás sale del juego
-    sin_autor = {f'{k}-{m["indice"]}' for k, lista in medallas.items() for m in lista if m["autor"] == "Trad."}
-    assert sum(map(len, medallas.values())) == 62 and set(origenes) == sin_autor and all(origenes.values()), "melodias.json"
+    # tablero -> [título de la tabla, encabezado, [(nombre, momento o "", medalla)]]; el orden es el del panel
+    con_melodia = {k: (t["tablero"].format(n=k), t["melodias"], [(nombre(m), modo(m["dia"]), m) for m in lista])
+                   for k, lista in medallas.items()}
+    con_melodia["6"] = (t["color"], t["melodias"], [(nombre(m), "", m) for m in datos["color"]])
+    con_melodia["7"] = (t["contrarreloj"], [t["placa"], *t["melodias"][1:]],
+                        [(nombre_tablero(m["indice"]), "", m) for m in datos["relojes"]])
+    sin_autor = {f'{k}-{m["indice"]}' for k, (_, _, lista) in con_melodia.items() for _, _, m in lista if m["autor"] == "Trad."}
+    assert sum(len(x[2]) for x in con_melodia.values()) == 79 and set(origenes) == sin_autor and all(origenes.values()), "melodias.json"
 
     def titulo(obra): # el idioma, para que el navegador elija las formas japonesas o chinas de los ideogramas
         cjk = "ja" if re.search("[\u3040-\u30ff]", obra) else "zh-Hans" if re.search("[\u4e00-\u9fff]", obra) else ""
         return f'<span lang="{cjk}">{obra}</span>' if cjk else escape(obra, quote=False)
 
     melodias = []
-    for clave, lista in medallas.items():
+    for clave, (encabezado, columnas, lista) in con_melodia.items():
         cuerpo = "".join(
-            f'<tr><td>{nombre(m)}<small>{modo(m["dia"])}</small></td><td>{titulo(m["obra"])}'
+            f'<tr><td>{nom}{f"<small>{cuando}</small>" if cuando else ""}</td><td>{titulo(m["obra"])}'
             f'<small>{escape(origenes.get(f"{clave}-{m["indice"]}", m["autor"]), quote=False)}</small></td>'
             f'<td>{int(round(m["segundos"])) // 60}:{int(round(m["segundos"])) % 60:02d}</td></tr>'
-            for m in lista) # el orden del índice es el del panel de medallas
-        melodias.append(f'<h3>{t["tablero"].format(n=clave)}</h3>\n<table class="melodias"><thead><tr>'
-                        + "".join(f"<th>{c}</th>" for c in t["melodias"]) + f"</tr></thead><tbody>{cuerpo}</tbody></table>")
+            for nom, cuando, m in lista)
+        melodias.append(f'<h3>{encabezado}</h3>\n<table class="melodias"><thead><tr>'
+                        + "".join(f"<th>{c}</th>" for c in columnas) + f"</tr></thead><tbody>{cuerpo}</tbody></table>")
     indice = "".join(f'<li><a class="tarjeta" href="{p}.html"><strong>{textos["paginas"][p][0]}</strong>'
                      f'<span>{textos["paginas"][p][2]}</span></a></li>' for p in PAGINAS_WIKI[1:])
     return {"indice": f'<ul class="indice">{indice}</ul>', "medallas": "\n".join(secciones), "medallas_color": lista_color,

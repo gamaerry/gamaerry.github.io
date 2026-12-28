@@ -181,12 +181,21 @@ def main():
             juego = [(int(x["medalla"]), [int(f) for f in x["patron"]], x["dia"]) for x in volcado[str(d)][r]]
             assert mio == juego, f"no coincide con el juego: {d}x{d}, giro {r} (¿falta correr volcar.sh?)"
 
+    plural = constante(texto, "_NOMBRE_MEDALLA_COLOR")
+    color = []
+    for i in range(len(medallas_color) if len(medallas_color) == 12 else 12):
+        n = 2 << i
+        color.append({"indice": i, "nombre": {"es": plural[1] % n, "en": en[plural[0]][1] % n}})
+    relojes = [{"indice": k} for k in (2, 3, 4, 5, CLAVE_COLOR)]
+    # las de Color sprint (6) y las placas de contrarreloj (7, con la clave de su tablero como índice)
+    con_melodia = {**medallas, CLAVE_COLOR: color, 7: relojes}
     for clave, textos in constante("scripts/melodias.gd", "REPRODUCTOR").items(): # «segundos por negra|notas»
-        for m in medallas[clave]:
+        assert set(textos) == {m["indice"] for m in con_melodia[clave]}, f"melodías de {clave}"
+        for m in con_melodia[clave]:
             negra, notas = textos[m["indice"]].split("|")
             m["segundos"] = round(sum(float(n.split(":")[-1]) for n in notas.split()) * float(negra), 1)
     for clave, textos in constante("scripts/melodias.gd", "OBRAS").items(): # «Título — Autor», en su idioma y escritura
-        for m in medallas[clave]:
+        for m in con_melodia[clave]:
             m["obra"], m["autor"] = textos[m["indice"]].split(" — ")
 
     tapices = constante(pers, "TAPICES")
@@ -197,11 +206,6 @@ def main():
     tonos = constante(pers, "_TONOS_TAPIZ", cambios_tono)
     marmol = constante(pers, "_TONOS_TAPIZ_MARMOL")
 
-    plural = constante(texto, "_NOMBRE_MEDALLA_COLOR")
-    color = []
-    for i in range(len(medallas_color) if len(medallas_color) == 12 else 12):
-        n = 2 << i
-        color.append({"indice": i, "nombre": {"es": plural[1] % n, "en": en[plural[0]][1] % n}})
     consejos = list(dict.fromkeys(constante(texto, "CONSEJOS")))
     ganados = constante(pers, "_TAPICES_GANADOS", ((r"Global\.CLAVE_COLOR", str(CLAVE_COLOR)),))
     cada, de_color = constante_numero(pers, "MEDALLAS_POR_TAPIZ"), constante(pers, "MEDALLAS_TAPIZ_COLOR")
@@ -209,7 +213,7 @@ def main():
                   for clave, lista in ganados.items() for i, t in enumerate(lista)}
     assert len(requisitos) == 25, "tapices que se ganan"
 
-    datos = {"medallas": medallas, "color": color, "logros": logros(), "requisitos_tapiz": requisitos,
+    datos = {"medallas": medallas, "color": color, "relojes": relojes, "logros": logros(), "requisitos_tapiz": requisitos,
              "consejos": {"es": consejos, "en": [en[c] for c in consejos]},
              "tiempo_contrarreloj": constante(glob, "TIEMPO_CONTRARRELOJ", ((r"\bCLAVE_COLOR\b", "6"),)),
              "giros": giros, "tapices": tapices,

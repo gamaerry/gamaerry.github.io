@@ -219,9 +219,11 @@ summary { cursor: pointer; font-family: "Pixelify Sans", system-ui, sans-serif; 
 .wiki h2 { margin-top: 32px; scroll-margin-top: 96px; }
 .wiki table { width: 100%; border-collapse: collapse; margin: 12px 0; }
 .wiki th, .wiki td { border: 2px solid rgb(143 86 59 / .6); padding: 6px 8px; text-align: left; vertical-align: top; }
-/* las melodías de las medallas: la medalla y la obra, cada una con su dato debajo */
+/* las melodías de las medallas: el icono de la medalla, y la obra con su autor debajo */
 .wiki table.melodias { table-layout: fixed; }
-.melodias th:first-child { width: 40%; }
+.melodias th:first-child { width: 6em; }
+.wiki .melodias td { vertical-align: middle; }
+.melodias .icono-medalla { display: block; margin: 0 auto; }
 .melodias th:last-child { width: 5.6em; }
 .melodias small { display: block; opacity: .8; }
 /* fichas-boton de los ajustes (32 x 32, al doble) */
@@ -263,6 +265,11 @@ html[data-modo="noche"] .ajuste.a-escala { background-image: url("img/ajustes/es
 .logro small { color: var(--tinta-suave); }
 .lista-color li { display: flex; align-items: center; gap: 10px; }
 .icono-medalla { width: 52px; height: 52px; flex: none; image-rendering: pixelated; background: url("img/medallas_color.png") calc(var(--i) * -52px) 0 / 624px 156px; }
+.icono-medalla.t2 { background-image: url("img/medallas_2.png"); }
+.icono-medalla.t3 { background-image: url("img/medallas_3.png"); }
+.icono-medalla.t4 { background-image: url("img/medallas_4.png"); background-size: 1248px 156px; }
+.icono-medalla.t5 { background-image: url("img/medallas_5.png"); background-size: 1248px 156px; }
+.icono-medalla.t7 { background-image: url("img/placas_reloj.png"); background-size: 260px 156px; }
 .rejilla-tapices { display: grid; gap: 16px 12px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 .tapiz-wiki { text-align: center; }
 .rompecocos .tapiz-wiki img { width: 96px; height: 96px; margin: 0 auto; border: 0; border-radius: 0; background: #2b1d16; filter: brightness(1.8); image-rendering: pixelated; }

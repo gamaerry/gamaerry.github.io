@@ -54,7 +54,7 @@ for origen, destino in (("semilla_chico", "interruptor_ficha"), ("semilla_chico_
     guardar(ficha, f"img/{destino}.png")
 for nombre in ("pizarra", "verde", "consejo", "semilla"):
     copiar(IMG / f"franjas/franja_{nombre}.png", f"img/franja_{nombre}.png")
-for nombre in ("medallas_3", "medallas_4", "medallas_5", "medallas_color"):
+for nombre in ("medallas_2", "medallas_3", "medallas_4", "medallas_5", "medallas_color", "placas_reloj"):
     copiar(IMG / f"botones/medallas/{nombre}.png", f"img/{nombre}.png")
 copiar(IMG / "fondo.png", "img/fondo_dia.png")
 copiar(IMG / "fondo_noche.png", "img/fondo_noche.png")

@@ -142,6 +142,10 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
     sin_autor = {f'{k}-{m["indice"]}' for k, (_, _, lista) in con_melodia.items() for _, _, m in lista if m["autor"] == "Trad."}
     assert sum(len(x[2]) for x in con_melodia.values()) == 79 and set(origenes) == sin_autor and all(origenes.values()), "melodias.json"
 
+    def icono_melodia(clave, indice, etiqueta): # solo el icono: el nombre y el modo quedan al pasar el ratón y para lectores de pantalla
+        columna = indice - 2 if clave == "7" else indice # placas_reloj.png empieza en el 2×2
+        return f'<span class="icono-medalla t{clave}" style="--i:{columna}" role="img" aria-label="{etiqueta}" title="{etiqueta}"></span>'
+
     def titulo(obra): # el idioma, para que el navegador elija las formas japonesas o chinas de los ideogramas
         cjk = "ja" if re.search("[\u3040-\u30ff]", obra) else "zh-Hans" if re.search("[\u4e00-\u9fff]", obra) else ""
         return f'<span lang="{cjk}">{obra}</span>' if cjk else escape(obra, quote=False)
@@ -149,7 +153,7 @@ def piezas_wiki(datos, idioma, textos, tablero, web):
     melodias = []
     for clave, (encabezado, columnas, lista) in con_melodia.items():
         cuerpo = "".join(
-            f'<tr><td>{nom}{f"<small>{cuando}</small>" if cuando else ""}</td><td>{titulo(m["obra"])}'
+            f'<tr><td>{icono_melodia(clave, m["indice"], f"{nom} · {cuando}" if cuando else nom)}</td><td>{titulo(m["obra"])}'
             f'<small>{escape(origenes.get(f"{clave}-{m["indice"]}", m["autor"]), quote=False)}</small></td>'
             f'<td>{int(round(m["segundos"])) // 60}:{int(round(m["segundos"])) % 60:02d}</td></tr>'
             for nom, cuando, m in lista)

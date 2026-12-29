@@ -120,7 +120,7 @@ frente = frente.crop(frente.getbbox())  # viene ampliado 3 veces
 guardar(frente.resize((frente.width // 3, frente.height // 3), Image.NEAREST), "img/trofeo.png", optimize=True)
 for idioma in ("es", "en"):
     for nombre in CAPTURAS:
-        foto = Image.open(ARTE / f"capturas/1.3.0/crudas/phone/{idioma}/{nombre}.png").convert("RGB")
+        foto = Image.open(ARTE / f"capturas/1.3.4/crudas/phone/{idioma}/{nombre}.png").convert("RGB")
         for ancho in (640, 1280):
             chica = foto.resize((ancho, round(foto.height * ancho / foto.width)), Image.LANCZOS)
             guardar(chica, f"img/capturas/{idioma}/{nombre}-{ancho}.webp", quality=82, method=6)

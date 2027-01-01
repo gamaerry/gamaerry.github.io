@@ -52,7 +52,7 @@ for origen, destino in (("semilla_chico", "interruptor_ficha"), ("semilla_chico_
     interior = (4, 4, 18, 18)
     ficha.paste(ficha.getpixel(interior[:2]), interior)
     guardar(ficha, f"img/{destino}.png")
-for nombre in ("pizarra", "verde", "consejo", "semilla"):
+for nombre in ("pizarra", "verde", "consejo"):
     copiar(IMG / f"franjas/franja_{nombre}.png", f"img/franja_{nombre}.png")
 for nombre in ("medallas_2", "medallas_3", "medallas_4", "medallas_5", "medallas_color", "placas_reloj"):
     copiar(IMG / f"botones/medallas/{nombre}.png", f"img/{nombre}.png")

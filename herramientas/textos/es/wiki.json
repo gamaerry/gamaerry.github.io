@@ -6,12 +6,12 @@
     "trucos": ["Trucos y secretos", "Trucos", "Rebelde, las melodías de las medallas y el modo desarrollador. Contiene spoilers."],
     "color-sprint": ["Color sprint", "Color sprint", "Arma el arreglo de colores y encadena rachas."],
     "contrarreloj": ["Contrarreloj", "Contrarreloj", "Reloj, corazones y tiempos base de cada tablero."],
-    "multijugador": ["Multijugador", "Multijugador", "Salas, modos Blitz y Botín, y cómo se gana."],
+    "multijugador": ["Multijugador", "Multijugador", "Cooperativo en pareja y competitivo de hasta 6, con bots, Blitz y Botín."],
     "personalizacion": ["Personalización", "Personalización", "Materiales, marcos y tapices, y cómo se gana cada uno."],
     "logros": ["Logros y clasificaciones", "Logros", "Los logros de Google Play Juegos y sus condiciones."],
     "semillas-y-ajustes": ["Semillas, récords y ajustes", "Ajustes", "Semillas, cronómetro, ajustes e idiomas."],
     "consejos": ["Los consejos del juego", "Consejos", "Todos los consejos que salen en la franja de abajo."],
-    "novedades": ["Novedades", "Novedades", "Qué trajo la versión 1.3.4."]
+    "novedades": ["Novedades", "Novedades", "Qué trajo la versión 1.3.5."]
   },
   "t": {
     "titulo": "{pagina}",
